@@ -1,6 +1,6 @@
 # 晴窗 Aozora 1.0.0 · Windows x64 发布说明
 
-[官网下载中心](https://naihe.de/Aozora/zh-CN/download/) · [GitHub 发布页](https://github.com/NaiHeeeee/Aozora/releases/tag/v1.0.0) · [使用手册](Aozora.md) · [隐私说明](PRIVACY.md)
+[官网下载中心](https://aozora.naihee.com/zh-CN/download/) · [GitHub 发布页](https://github.com/NaiHeeeee/Aozora/releases/tag/v1.0.0) · [使用手册](Aozora.md) · [隐私说明](PRIVACY.md)
 
 ## 下载与启动
 

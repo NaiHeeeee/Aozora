@@ -6,13 +6,13 @@
 
 在 Windows 桌面播放互动壁纸。先在窗口里选场景、调整构图和声音，再把画面放到桌面图标下方。支持简体中文、繁體中文、English 和日本語。
 
-**[下载 Windows x64 播放版 1.0.0](https://github.com/NaiHeeeee/Aozora/releases/download/v1.0.0/Aozora-Windows-x64.zip)**　[官网](https://naihe.de/Aozora/) · [发布说明与校验表](https://github.com/NaiHeeeee/Aozora/releases/tag/v1.0.0) · [使用手册](Docs/Aozora.md) · [资源仓库](https://github.com/NaiHeeeee/Aozora-Resources)
+**[下载 Windows x64 播放版 1.0.0](https://github.com/NaiHeeeee/Aozora/releases/download/v1.0.0/Aozora-Windows-x64.zip)**　[官网](https://aozora.naihee.com/) · [发布说明与校验表](https://github.com/NaiHeeeee/Aozora/releases/tag/v1.0.0) · [使用手册](Docs/Aozora.md) · [资源仓库](https://github.com/NaiHeeeee/Aozora-Resources)
 
 ![晴窗 Aozora 实机画面 · 梓（泳装）记忆大厅](https://raw.githubusercontent.com/NaiHeeeee/Aozora/gh-pages/media/azusa.png)
 
 ## 第一次使用
 
-[首次下载全量包](https://naihe.de/Aozora/zh-CN/download/#full)含程序和完整库。解压后运行 `Aozora\启动晴窗.cmd` 即可，无需再下载其他文件。也可在[下载中心](https://naihe.de/Aozora/zh-CN/download/#player)单独获取主程序。使用百度网盘时请对照分享目录中的校验文件，全量包使用同名 `.sha256`。以下步骤适用于 GitHub 下载。
+[首次下载全量包](https://aozora.naihee.com/zh-CN/download/#full)含程序和完整库。解压后运行 `Aozora\启动晴窗.cmd` 即可，无需再下载其他文件。也可在[下载中心](https://aozora.naihee.com/zh-CN/download/#player)单独获取主程序。使用百度网盘时请对照分享目录中的校验文件，全量包使用同名 `.sha256`。以下步骤适用于 GitHub 下载。
 
 1. 在 [1.0.0 发布页](https://github.com/NaiHeeeee/Aozora/releases/tag/v1.0.0)取得 `Aozora-Windows-x64.zip` 和 `SHA256SUMS.txt`。用 PowerShell 运行 `Get-FileHash .\Aozora-Windows-x64.zip -Algorithm SHA256`，核对同名文件的摘要。
 2. 将 ZIP 完整解压到有写入权限的新目录，运行顶层的 `Aozora.exe`。保留同级的 `Resources`、`LICENSE` 和 `THIRD-PARTY-LICENSES.txt`。播放模块已内置，场景和音乐单独提供。
@@ -30,7 +30,7 @@
 - **播放**　在场景库选择记忆大厅或剧情，调整角色互动、字幕、背景音乐和场景音效。按 **Ctrl + E** 调整构图，按 **Ctrl + R** 复原。
 - **校验资源**　在「资源管理」点击「校验全库」。进度按阶段显示，文件读取时可查看容量、速度和预计剩余时间。打开管理页或检查更新时壁纸继续播放，手动暂停仍然有效。
 - **获取更新**　联网默认关闭。「资源管理 → 检查更新」查看场景、曲目和图集。「设置 → 关于 → 检查更新」查看程序版本。安装前均需确认。
-- **排查问题**　在「设置 → 关于 → 运行日志」打开 `Player.log` 或日志目录。反馈前请去除个人信息。详见[隐私说明](Docs/PRIVACY.md)和[常见问题](https://naihe.de/Aozora/zh-CN/faq/)。
+- **排查问题**　在「设置 → 关于 → 运行日志」打开 `Player.log` 或日志目录。反馈前请去除个人信息。详见[隐私说明](Docs/PRIVACY.md)和[常见问题](https://aozora.naihee.com/zh-CN/faq/)。
 
 ## 源码与开发工具
 
