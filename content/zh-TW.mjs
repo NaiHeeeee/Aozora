@@ -21,7 +21,7 @@ export default {
   download: {
     player: 'Windows 主程式包', pending: '尚未開放下載', ready: '可下載',
     note: '已有資源庫時請選這一包。內建 Spine，包含播放器與執行所需的檔案，場景及音樂另行提供。',
-    before: '現在就可以準備資源庫。',
+    before: '取得資源包',
     library: '資源包', librarySums: '資源雜湊值清單', openLibrary: '如何開啟資源庫',
     libraryInfo: '資源庫已在 GitHub 公開，無須登入。首次安裝完整資源庫，請下載第 1 卷與第 2 卷 ZIP，無須逐一下載分包。已有的資源庫可直接開啟。',
     bundle: '用戶端配套檔案', source: '同版本原始碼', sums: 'SHA-256 雜湊值清單',

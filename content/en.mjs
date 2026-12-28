@@ -21,7 +21,7 @@ export default {
   download: {
     player: 'Windows player', pending: 'Not yet available', ready: 'Available',
     note: 'Choose this package if you already have a library. It includes the player and Spine. Scenes and music are available separately.',
-    before: 'You can prepare the library now.',
+    before: 'Get the resource pack',
     library: 'Resource pack', librarySums: 'Library checksums', openLibrary: 'Open a library',
     libraryInfo: 'The public library is available on GitHub without signing in. For a full installation, download both ZIP files, Part 1 and Part 2. You can skip the individual packs. If you already have a library, open it directly.',
     bundle: 'Windows player files', source: 'Matching source', sums: 'SHA-256 checksums',

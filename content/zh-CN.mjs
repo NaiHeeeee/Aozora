@@ -21,7 +21,7 @@ export default {
   download: {
     player: 'Windows 主程序包', pending: '暂未开放下载', ready: '可下载',
     note: '已有资源库时选这个包。内置 Spine，包含播放器和运行所需的文件，场景与音乐单独提供。',
-    before: '现在就可以准备资源库。',
+    before: '获取资源包',
     library: '资源包', librarySums: '资源校验表', openLibrary: '如何打开资源库',
     libraryInfo: '资源库已在 GitHub 公开，无需登录。首次安装完整库，请下载第 1 卷和第 2 卷 ZIP，无需逐个下载分包。已有资源库可直接打开。',
     bundle: '客户端配套文件', source: '同版源码', sums: 'SHA-256 校验表',
