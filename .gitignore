@@ -1,0 +1,12 @@
+# Private preview material and test output
+/media/
+*.webp
+*.png
+*.zip
+*.ldpack
+*.log
+*.local.*
+*.tmp
+node_modules/
+Thumbs.db
+.DS_Store
