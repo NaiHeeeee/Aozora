@@ -1,6 +1,6 @@
 # 晴窗 Aozora 官网
 
-[首页](https://naihe.de/Aozora/) · [下载中心](https://naihe.de/Aozora/zh-CN/download/) · [Windows 1.0.0](https://github.com/NaiHeeeee/Aozora/releases/tag/v1.0.0) · [资源第 1 版](https://github.com/NaiHeeeee/Aozora-Resources/releases/tag/resources-1)
+[首页](https://aozora.naihee.com/) · [下载中心](https://aozora.naihee.com/zh-CN/download/) · [Windows 1.0.0](https://github.com/NaiHeeeee/Aozora/releases/tag/v1.0.0) · [资源第 1 版](https://github.com/NaiHeeeee/Aozora-Resources/releases/tag/resources-1)
 
 本目录位于 [Aozora](https://github.com/NaiHeeeee/Aozora) 的 `gh-pages` 分支。GitHub Pages 从分支根目录提供静态文件。简体中文、繁體中文、English 和日本語各有 8 个页面。语言切换使用相对路径，根入口默认进入简体中文。
 
