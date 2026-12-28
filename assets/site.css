@@ -94,8 +94,9 @@ html:lang(ja) .home h1 { font-size: clamp(39px,4.1vw,71px) }
 .home .action { font-size: clamp(16px,1.48vw,22px); min-height: clamp(50px,6.1vh,64px); padding-inline: 1.65em }
 .home .primary { min-width: 11.5em }
 .requirements { margin: 14px 0 clamp(18px,2.6svh,34px); font-size: clamp(14px,1.14vw,18px); font-weight: 500; color: #28516c; text-wrap: balance }
-.requirements span { margin-inline: .14em }
-.requirements a { text-decoration: underline dotted #50809b; text-underline-offset: .25em }
+.requirements span { white-space: nowrap }
+.requirements span:first-child::after { content: "·"; padding-inline: .4em .18em }
+.requirements a { margin-left: .5em; white-space: nowrap; font-weight: 650; color: var(--link); text-decoration: underline; text-underline-offset: .22em }
 .requirements a:hover { color: var(--link); text-decoration-style: solid }
 .scene-link,.still { display: block; margin: 0 auto; background: var(--paper); border: clamp(4px,.42vw,7px) solid var(--paper); border-radius: clamp(13px,1.3vw,21px); box-shadow: var(--shadow); overflow: hidden }
 .scene-link { width: min(88%,clamp(614px, 145svh - 426px, 1660px)); transition: box-shadow .18s }
@@ -135,7 +136,7 @@ dialog p { text-align: center; margin: 8px 5px 2px; font-size: 14px; line-height
 /* The installation and support pages share a reading column. */
 .page-intro { text-align: center; margin: 0 auto clamp(26px, 3vw, 42px); max-width: 700px }
 .page-intro p { margin-top: 12px; font-size: clamp(16px,1.25vw,18px); text-wrap: balance }
-:where(.download,.guide,.changelog,.faq) main { font-size: clamp(16px,1.22vw,18px); overflow-wrap: anywhere }
+:where(.download,.guide,.changelog,.faq,.license,.privacy) main { font-size: clamp(16px,1.22vw,18px); overflow-wrap: anywhere }
 code,kbd,pre { font-family: Consolas, "SFMono-Regular", monospace; font-size: .94em }
 kbd { padding: .13em .46em; background: #fafdff; border: 1px solid #aecfe4; white-space: nowrap; box-shadow: 0 2px #b4d2e6; border-radius: 5px; color: var(--navy) }
 pre { white-space: pre-wrap; background: #e7f5ff; color: #154867; padding: 16px 20px; margin: 16px 0; border-radius: 8px; word-break: break-word }
@@ -154,7 +155,7 @@ pre { white-space: pre-wrap; background: #e7f5ff; color: #154867; padding: 16px 
   grid-template-columns: 1fr auto;
   align-items: center; gap: 21px;
 }
-.player-sheet > :is(p,.actions,.checksum) { grid-column: 1/-1 }
+.player-sheet > :is(p,.actions,.checksum,.channels) { grid-column: 1/-1 }
 .player-name { display: flex; align-items: center; gap: 17px }
 .player-name > .icon { font-size: 36px; color: #94eaff }
 .player-name h2 { color: white; font-size: clamp(22px,2.2vw,32px) }
@@ -174,7 +175,22 @@ pre { white-space: pre-wrap; background: #e7f5ff; color: #154867; padding: 16px 
 .file-link { width: 48px; border-radius: 9px; justify-content: center; background: var(--paper) }
 .text-block p, .release p, .manual section p { margin-top: 12px }
 .text-block a.related { margin-top: .5em }
-.text-block .repo { font-weight: 600 }
+.collection .actions { gap: 0 26px; justify-content: start }
+.collection .actions a { margin-top: 4px }
+.channels { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; width: 100% }
+.collection .channels { margin-top: 18px }
+.channel { display: grid; grid-template-columns: auto 1fr auto; align-items: center; align-content: center; gap: 2px 13px; min-height: 74px; padding: 11px 17px; font-size: 16px; line-height: 1.35; font-weight: 650; border-radius: 11px }
+.channel > .icon:first-child { font-size: 21px }
+.channel[aria-disabled] { background: #e9f5fbbf; color: #45637a; border: 1px solid #b8d6e77a; grid-template-columns: auto 1fr }
+.channel[aria-disabled] .icon { grid-row: 1/3 }
+.channel small { font-size: 13px; font-weight: 450 }
+.player-sheet .channel[aria-disabled] { color: #e2f2fc; background: #ffffff0d; border-color: #c5e4fc38 }
+.player-sheet .channel small { color: #c6e5fa }
+a.channel { color: var(--navy); background: var(--paper); border: 1px solid #7fc1e5; box-shadow: 0 3px 0 #30749a35 }
+a.channel:hover { border-color: #1580b8; background: #f2fbff }
+a.channel .icon:last-child { color: var(--link); width: 1em }
+.player-sheet a.channel[data-provider=github] { background: var(--gold); border-color: #f7d03b }
+.player-sheet a.channel:hover { box-shadow: 0 0 0 3px #55c7ff }
 .release header { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; justify-content: space-between; background: var(--navy); padding: 20px var(--gutter); margin: calc(-1 * clamp(25px,3vw,39px)) calc(-1 * var(--gutter)) 8px; color: var(--paper); border-radius: 17px 17px 0 0; border-top: 5px solid var(--cyan) }
 .release h2 { color: inherit }
 .release section { display: flex; gap: clamp(14px,2vw,26px); padding: 24px 0; align-items: flex-start }
@@ -183,7 +199,7 @@ pre { white-space: pre-wrap; background: #e7f5ff; color: #154867; padding: 16px 
 .release section .icon { color: var(--azure); font-size: 23px; vertical-align: top }
 .release aside { background: #e8f6ff; padding: 20px 24px; border-left: 4px solid #62cce9; border-radius: 5px; margin-bottom: 24px }
 .release aside p { margin-top: 5px }
-.guide main { width: min(var(--layout), 1120px) }
+:is(.guide,.license,.privacy) main { width: min(var(--layout), 1120px) }
 .manual { display: grid; align-items: start; grid-template-columns: minmax(175px,24%) 1fr; gap: clamp(20px,4vw,52px) }
 .manual nav { position: sticky; top: 22px }
 .manual nav h2 { font-size: 18px; padding-left: 18px; color: var(--navy); margin: 0 0 14px }
@@ -195,7 +211,11 @@ pre { white-space: pre-wrap; background: #e7f5ff; color: #154867; padding: 16px 
 .manual section:first-child { padding-top: 3px }
 .manual section:last-child { padding-bottom: 3px }
 .manual section + section { border-top: 1px solid var(--rule) }
-.manual .related { margin-top: 5px }
+.manual article { min-width: 0 }
+.manual .related { margin-top: 5px; max-width: 100% }
+.manual .related + .related { margin-left: 0; display: flex; width: fit-content }
+.manual .access-note { font-size: .92em; color: #405e74; margin-top: 4px }
+footer [aria-current] { color: var(--link); text-decoration: underline; text-underline-offset: .25em }
 .keys { margin-top: 18px }
 .keys div { display: grid; gap: 16px; grid-template-columns: minmax(102px, 26%) 1fr; align-items: baseline; padding-block: 11px }
 .keys div + div { border-top: 1px dashed var(--rule) }
@@ -255,6 +275,10 @@ footer .icon { width: 20px; height: 20px }
   .topics button { padding-inline: 6px }
 }
 @media (max-width: 730px) {
+  .channels { gap: 8px }
+  .channel,.channel[aria-disabled] { display: flex; flex-direction: column; justify-content: space-between; text-align: center; gap: 5px; padding: 12px 4px; font-size: 14px }
+  .channel > .icon:first-child { font-size: 18px }
+  .channel small { font-size: 12px }
   .site-nav { margin-left: auto; font-size: 14px }
   .site-nav a:not(:first-child) { display: none }
   .compact { display: block }
@@ -276,6 +300,10 @@ footer .icon { width: 20px; height: 20px }
   .file span { color: #365978 }
 }
 @media (max-width: 550px) {
+  .channels { gap: 6px }
+  .channel,.channel[aria-disabled] { font-size: 13px; line-height: 1.3 }
+  .channel > span { text-wrap: balance }
+  .collection .related { font-size: 14px }
   :root { --mast: 66px; --edge: max(14px,4vw) }
   .brand { font-size: clamp(16px,4.35vw,20px); gap: 5px }
   .brand img { height: 1.73em; width: 1.73em }
@@ -326,6 +354,8 @@ footer .icon { width: 20px; height: 20px }
   footer nav { column-gap: 17px }
 }
 @media (max-width: 383px) {
+  .channel,.channel[aria-disabled] { font-size: 12px; padding-inline: 3px }
+  .channel small { font-size: 11px }
   .mast { gap: 5px }
   .language { padding: 0 5px; gap: 3px; font-size: 12px }
   .site-nav a { font-size: 12px }

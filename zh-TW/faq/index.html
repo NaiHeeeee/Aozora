@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#e5f5ff">
-  <meta name="description" content="在晴窗預覽本機場景、調整畫面和音樂，將喜歡的場景設為 Windows 互動桌布。">
+  <meta name="description" content="依照遇到的問題查看解決方法，也可以複製連結，分享特定的操作步驟。">
   <meta name="robots" content="noindex, nofollow">
   <title>常見問題 · 晴窗 Aozora</title>
   <link rel="alternate" hreflang="zh-CN" href="../../zh-CN/faq/">
@@ -36,13 +36,13 @@
       <div class="questions">
         <details id="folder">
           <summary>為什麼無法開啟遊戲資料夾？<svg class="icon" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M4 12h16m-8-8v16"/></svg></summary>
-          <div class="answer"><p>請確認資料夾中有 <code>library.json</code>。晴窗使用自己的資源庫格式。若手邊只有遊戲安裝資料夾或圖片，請另行準備相容的資源。</p><div class="answer-actions">
+          <div class="answer"><p>請選取含有 <code>library.json</code> 的資源庫資料夾。若下載的是兩卷 ZIP，請先將兩卷解壓縮到同一個新資料夾，再開啟 <code>AozoraLibrary</code>。</p><div class="answer-actions">
             <a class="related" href="../../zh-TW/guide/#library">查看相關步驟<svg class="icon" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
             <button class="share" type="button" data-copied="已複製連結" data-manual="請複製下方連結"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="m9 14 6-5m-4-2 3-3c5-5 11 2 6 7l-3 3m-4 3-3 3c-5 5-11-2-6-7l3-3"/></svg><span>複製此問題的連結</span></button>
           </div><div class="share-result" role="status"></div></div>
         </details><details id="packs">
-          <summary>為什麼匯入後顯示缺少分包？<svg class="icon" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M4 12h16m-8-8v16"/></svg></summary>
-          <div class="answer"><p>請將 <code>resources.json</code> 和該版本所需的 .ldpack 檔案放回同一個資料夾，並檢查檔案是否齊全。增量更新可能還需要舊版分包。</p><div class="answer-actions">
+          <summary>匯入時提示缺少分包怎麼辦？<svg class="icon" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M4 12h16m-8-8v16"/></svg></summary>
+          <div class="answer"><p>請確認 <code>resources.json</code> 與所需的 .ldpack 位於同一個資料夾。若手邊是兩卷首次安裝 ZIP，解壓縮後直接開啟資源庫即可，無須匯入離線包。</p><div class="answer-actions">
             <a class="related" href="../../zh-TW/guide/#offline">查看相關步驟<svg class="icon" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
             <button class="share" type="button" data-copied="已複製連結" data-manual="請複製下方連結"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="m9 14 6-5m-4-2 3-3c5-5 11 2 6 7l-3 3m-4 3-3 3c-5 5-11-2-6-7l3-3"/></svg><span>複製此問題的連結</span></button>
           </div><div class="share-result" role="status"></div></div>
@@ -53,8 +53,8 @@
             <button class="share" type="button" data-copied="已複製連結" data-manual="請複製下方連結"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="m9 14 6-5m-4-2 3-3c5-5 11 2 6 7l-3 3m-4 3-3 3c-5 5-11-2-6-7l3-3"/></svg><span>複製此問題的連結</span></button>
           </div><div class="share-result" role="status"></div></div>
         </details><details id="network">
-          <summary>為什麼無法從網路取得資源？<svg class="icon" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M4 12h16m-8-8v16"/></svg></summary>
-          <div class="answer"><p>資源儲存庫目前設為私人，匿名存取時可能會收到 404 錯誤。可以直接開啟本機資源庫或匯入離線包。請勿將存取權杖貼到晴窗。</p><div class="answer-actions">
+          <summary>無法檢查資源更新怎麼辦？<svg class="icon" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M4 12h16m-8-8v16"/></svg></summary>
+          <div class="answer"><p>請確認已開啟網路，檢查網路或 Proxy 能否連上 GitHub，再點選「檢查更新」。資源儲存庫已公開，無須權杖。若仍無法連線，可在其他裝置下載兩卷 ZIP，或使用離線包。</p><div class="answer-actions">
             <a class="related" href="../../zh-TW/guide/#updates">查看相關步驟<svg class="icon" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
             <button class="share" type="button" data-copied="已複製連結" data-manual="請複製下方連結"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="m9 14 6-5m-4-2 3-3c5-5 11 2 6 7l-3 3m-4 3-3 3c-5 5-11-2-6-7l3-3"/></svg><span>複製此問題的連結</span></button>
           </div><div class="share-result" role="status"></div></div>
@@ -74,9 +74,7 @@
       </div>
       <div class="actions"><a class="action primary" href="../../zh-TW/guide/"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M12 6C9 4 6 3 2 4v14c4-1 7 0 10 2 3-2 6-3 10-2V4c-4-1-7 0-10 2Zm0 0v14"/></svg>使用指南</a></div></main>
   <footer>
-    <nav aria-label="網站導覽"><a href="../../zh-TW/">首頁</a><a href="../../zh-TW/preview/">功能預覽</a><a href="../../zh-TW/download/">下載中心</a><a href="../../zh-TW/changelog/">更新紀錄</a><a href="../../zh-TW/guide/">使用指南</a>
-      <a href="../../zh-TW/download/#license">授權與原始碼</a>
-      <a href="../../zh-TW/download/#privacy">隱私權與資源</a></nav>
+    <nav aria-label="網站導覽"><a href="../../zh-TW/">首頁</a><a href="../../zh-TW/preview/">功能預覽</a><a href="../../zh-TW/download/">下載中心</a><a href="../../zh-TW/changelog/">更新紀錄</a><a href="../../zh-TW/guide/">使用指南</a><a href="../../zh-TW/license/">授權與原始碼</a><a href="../../zh-TW/privacy/">隱私權與資源</a></nav>
     <div><p>晴窗是非官方工具，與《蔚藍檔案》官方無關。遊戲名稱、角色與素材的相關權利歸各權利人所有。</p><a href="#top" aria-label="回到頁首"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="m5 11 7-7 7 7M12 4v16"/></svg></a></div>
   </footer>
 </body>

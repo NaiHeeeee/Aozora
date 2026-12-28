@@ -1,6 +1,8 @@
 # 晴窗 Aozora 官网
 
-本目录是 [晴窗主仓](https://github.com/NaiHeeeee/Aozora)拟用的 `gh-pages` 分支。静态入口是 `index.html`，默认打开简体中文。网站目前仅供本机评审，下载尚未开放。无需运行 Unity 或安装第三方 npm 包。
+本目录是 [晴窗主仓](https://github.com/NaiHeeeee/Aozora)的 `gh-pages` 分支。静态入口是 `index.html`，默认打开简体中文。网站仅供本机评审，Windows 播放版暂未开放下载。无需运行 Unity 或安装第三方 npm 包。
+
+[公开资源仓](https://github.com/NaiHeeeee/Aozora-Resources)与客户端分别发布。下载中心提供资源发布页、[资源校验表](https://github.com/NaiHeeeee/Aozora-Resources/blob/main/releases/resources-1.sha256)和本地使用说明。资源入口由 `lib/release.mjs` 单独维护，不随客户端发布开关变化。网站不托管资源或自动下载分包。
 
 ## 本机预览
 
@@ -16,12 +18,22 @@ node preview.mjs "<本机已核验的 player.png 路径>" 4187
 
 - `content/` 保存简体中文、繁體中文、English 和日本語文案。`lib/pages.mjs` 共用页面结构，`lib/routes.mjs` 管理语言、路径和章节。
 - `assets/` 保存晴窗标志、样式及交互脚本。首页与预览共用「梓（泳装）」记忆大厅测试版静帧，四语版本保留原图，分别提供图注与替代文字。
-- 修改后运行 `node build.mjs`，再运行 `node build.mjs --check` 检查生成的四语六页及根入口。路径相对于当前页面，直接访问和刷新内页均无需路由重写。
+- 修改后运行 `node build.mjs`，再运行 `node build.mjs --check` 检查生成的四语八页及根入口。路径相对于当前页面，直接访问和刷新内页均无需路由重写。
 - 本机取帧、验收记录、客户端和本地资源库留在仓库外。未核准的游戏画面不得进入提交或对外发布。仅有网页源码时，不提供或自动下载游戏画面。
+
+## 下载渠道
+
+下载中心按主程序包、全量包、资源包分别显示 GitHub Releases、百度网盘和 Google Drive。主程序包内置 Spine，不带资源。全量包包含主程序与完整库。资源包只提供资源，首装需两卷 ZIP。两卷均可从[资源发布页](https://github.com/NaiHeeeee/Aozora-Resources/releases/tag/resources-1)获取。
+
+在 `release.json` 的 `mirrors` 中维护六个独立的公开分享地址。`player` 对应主程序包，`full` 对应全量包，`resources` 对应资源包。各自的 `baidu` 和 `drive` 分别填写百度网盘与 Google Drive 的 HTTPS 分享链接，未开放时保留 `null`。不要写入个人账号、密钥、临时签名下载地址或访问令牌。填写前请逐个检查内容、权限与摘要。网盘不作为客户端在线更新源。
+
+主程序与全量包的网盘入口须等同版主程序开放。资源包独立于播放版提供。GitHub 上目前没有核准的全量包附件，该位置保持不可点击。发布前请分别检查三类包的许可、同版源码与校验表，避免把资源包和全量包混为一谈。
+
+[许可与源码](zh-CN/license/)与[隐私与资源](zh-CN/privacy/)是独立页面。旧下载页的对应章节链接仍可跳转。四种语言共用章节标识。
 
 ## 下载与同步开放
 
-`release.json` 是首页、下载中心及更新日志共用的版本记录。`release` 保持 `null` 时，主按钮打开指南，页面不生成正式附件链接。
+`release.json` 是首页、下载中心及更新日志共用的版本记录。`release` 保持 `null` 时，主按钮打开指南，页面不生成主程序下载链接。
 
 正式开放前，先核实仓库及附件可访问、截图的展示范围、既有 Spine 集成和绑定来源。用同一批次的播放版与配套源码运行主仓 `Tests/Test-ReleaseArchives.ps1` 的 `-WithSpine` 联合检查，再复核实际界面及四语操作名称。两个归档均需保留根目录 `LICENSE` 和 `THIRD-PARTY-LICENSES.txt` 及各自的 Spine 许可原文。保留软件许可声明不会授予游戏素材的公开使用权。
 
@@ -34,6 +46,6 @@ node preview.mjs "<本机已核验的 player.png 路径>" 4187
 
 ## 许可
 
-官网自有代码、主程序及自有工具采用 [MPL-2.0](LICENSE)。分发受覆盖的可执行文件时，应提供对应受覆盖文件及其修改的源码并说明获取方式。[拟用主程序源码地址](https://github.com/NaiHeeeee/Aozora)和同版配套源码在正式发布前需核实可用。
+官网自有代码、主程序及自有工具采用 [MPL-2.0](LICENSE)。分发受覆盖的可执行文件时，应提供对应受覆盖文件及其修改的源码并说明获取方式。[主程序源码仓库](https://github.com/NaiHeeeee/Aozora)和同版配套源码在正式发布前需核实可用。
 
 Unity 组件各自适用其条款。spine-unity 和 Spine Runtimes 适用专有的 Spine Runtimes License Agreement。集成或二次开发含 Spine 的客户端须自备有效的 Spine Editor 许可证。网站本身不包含这些运行时。晴窗是非官方工具，与游戏官方无关联。游戏名称、角色和素材的权利归各自权利人。

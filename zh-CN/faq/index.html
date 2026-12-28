@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#e5f5ff">
-  <meta name="description" content="在晴窗里预览本地场景，调整画面和音乐，把喜欢的场景设为 Windows 互动壁纸。">
+  <meta name="description" content="按遇到的问题查看解决办法，或复制链接分享具体步骤。">
   <meta name="robots" content="noindex, nofollow">
   <title>常见问题 · 晴窗 Aozora</title>
   <link rel="alternate" hreflang="zh-CN" href="../../zh-CN/faq/">
@@ -36,13 +36,13 @@
       <div class="questions">
         <details id="folder">
           <summary>为什么打不开游戏目录？<svg class="icon" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M4 12h16m-8-8v16"/></svg></summary>
-          <div class="answer"><p>请确认目录中有 <code>library.json</code>。晴窗读取自己的资源库格式。只有游戏安装目录或图片时，需要另备兼容资源。</p><div class="answer-actions">
+          <div class="answer"><p>请选中含 <code>library.json</code> 的资源库目录。若下载的是两卷 ZIP，请先将两卷解压到同一个新目录，再打开 <code>AozoraLibrary</code>。</p><div class="answer-actions">
             <a class="related" href="../../zh-CN/guide/#library">查看相关步骤<svg class="icon" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
             <button class="share" type="button" data-copied="链接已复制" data-manual="请复制下方链接"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="m9 14 6-5m-4-2 3-3c5-5 11 2 6 7l-3 3m-4 3-3 3c-5 5-11-2-6-7l3-3"/></svg><span>复制此问题链接</span></button>
           </div><div class="share-result" role="status"></div></div>
         </details><details id="packs">
-          <summary>为什么导入后提示缺少分包？<svg class="icon" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M4 12h16m-8-8v16"/></svg></summary>
-          <div class="answer"><p>将 <code>resources.json</code> 和对应版本所需的 .ldpack 放回同一目录，检查文件是否齐全。增量更新可能还需要旧分包。</p><div class="answer-actions">
+          <summary>导入时提示缺少分包怎么办？<svg class="icon" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M4 12h16m-8-8v16"/></svg></summary>
+          <div class="answer"><p>检查 <code>resources.json</code> 和所需的 .ldpack 是否在同一目录。若手里是两卷首装 ZIP，解压后直接打开资源库即可，无需离线导入。</p><div class="answer-actions">
             <a class="related" href="../../zh-CN/guide/#offline">查看相关步骤<svg class="icon" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
             <button class="share" type="button" data-copied="链接已复制" data-manual="请复制下方链接"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="m9 14 6-5m-4-2 3-3c5-5 11 2 6 7l-3 3m-4 3-3 3c-5 5-11-2-6-7l3-3"/></svg><span>复制此问题链接</span></button>
           </div><div class="share-result" role="status"></div></div>
@@ -53,8 +53,8 @@
             <button class="share" type="button" data-copied="链接已复制" data-manual="请复制下方链接"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="m9 14 6-5m-4-2 3-3c5-5 11 2 6 7l-3 3m-4 3-3 3c-5 5-11-2-6-7l3-3"/></svg><span>复制此问题链接</span></button>
           </div><div class="share-result" role="status"></div></div>
         </details><details id="network">
-          <summary>为什么无法在线获取资源？<svg class="icon" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M4 12h16m-8-8v16"/></svg></summary>
-          <div class="answer"><p>资源仓目前为私有，匿名访问可能返回 404。可以直接打开本地库或导入离线包。不要将访问令牌粘贴到客户端。</p><div class="answer-actions">
+          <summary>检查资源更新失败怎么办？<svg class="icon" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M4 12h16m-8-8v16"/></svg></summary>
+          <div class="answer"><p>确认已开启联网，检查网络或代理能否访问 GitHub，再点「检查更新」。资源仓已公开，无需令牌。若仍无法连接，可以在其他设备下载两卷 ZIP，或使用离线包。</p><div class="answer-actions">
             <a class="related" href="../../zh-CN/guide/#updates">查看相关步骤<svg class="icon" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
             <button class="share" type="button" data-copied="链接已复制" data-manual="请复制下方链接"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="m9 14 6-5m-4-2 3-3c5-5 11 2 6 7l-3 3m-4 3-3 3c-5 5-11-2-6-7l3-3"/></svg><span>复制此问题链接</span></button>
           </div><div class="share-result" role="status"></div></div>
@@ -74,9 +74,7 @@
       </div>
       <div class="actions"><a class="action primary" href="../../zh-CN/guide/"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M12 6C9 4 6 3 2 4v14c4-1 7 0 10 2 3-2 6-3 10-2V4c-4-1-7 0-10 2Zm0 0v14"/></svg>使用指南</a></div></main>
   <footer>
-    <nav aria-label="网站导航"><a href="../../zh-CN/">首页</a><a href="../../zh-CN/preview/">功能预览</a><a href="../../zh-CN/download/">下载中心</a><a href="../../zh-CN/changelog/">更新日志</a><a href="../../zh-CN/guide/">使用指南</a>
-      <a href="../../zh-CN/download/#license">许可与源码</a>
-      <a href="../../zh-CN/download/#privacy">隐私与资源</a></nav>
+    <nav aria-label="网站导航"><a href="../../zh-CN/">首页</a><a href="../../zh-CN/preview/">功能预览</a><a href="../../zh-CN/download/">下载中心</a><a href="../../zh-CN/changelog/">更新日志</a><a href="../../zh-CN/guide/">使用指南</a><a href="../../zh-CN/license/">许可与源码</a><a href="../../zh-CN/privacy/">隐私与资源</a></nav>
     <div><p>晴窗是非官方工具，与《蔚蓝档案》官方无关联。游戏名称、角色和素材权利归各自权利人。</p><a href="#top" aria-label="返回顶部"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="m5 11 7-7 7 7M12 4v16"/></svg></a></div>
   </footer>
 </body>

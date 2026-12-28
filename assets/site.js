@@ -4,6 +4,9 @@
 const one = query => document.querySelector(query)
 const all = query => [...document.querySelectorAll(query)]
 const language = one('.language select')
+if (document.body.classList.contains('download') && ['#license', '#privacy'].includes(location.hash)) {
+  location.replace('../' + location.hash.slice(1) + '/')
+}
 language.addEventListener('change', () => {
   const target = new URL(language.value, location.href)
   target.hash = location.hash

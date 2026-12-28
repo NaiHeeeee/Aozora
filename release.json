@@ -3,5 +3,10 @@
   "player": "Aozora-Windows-x64.zip",
   "source": "Aozora-source.zip",
   "checksums": "SHA256SUMS.txt",
-  "release": null
+  "release": null,
+  "mirrors": {
+    "player": { "baidu": null, "drive": null },
+    "full": { "baidu": null, "drive": null },
+    "resources": { "baidu": null, "drive": null }
+  }
 }
