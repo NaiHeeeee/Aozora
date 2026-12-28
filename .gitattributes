@@ -1,0 +1,12 @@
+* text=auto eol=lf
+*.png binary
+*.ico binary
+*.asset -whitespace
+*.meta -text -whitespace
+Tools/IconArt/*.svg -text
+*.mixer -whitespace
+*.unity -whitespace
+Notices/** -text -whitespace
+Modules/SpineUnity/Spine-LICENSE.txt -text -whitespace
+THIRD-PARTY-LICENSES.txt -text -whitespace
+LICENSE -text -whitespace

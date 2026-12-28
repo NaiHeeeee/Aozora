@@ -1,0 +1,776 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1008" height="840" viewBox="0 0 630 525">
+  <defs>
+    <!-- Adapted from the supplied Icons.html. The sparkle is named shine to free the Star icon ID. -->
+
+    <linearGradient id="sp-ice" x2=".65" y2="1"><stop stop-color="#ffffff"/><stop offset=".54" stop-color="#f9fdff"/><stop offset=".98" stop-color="#a3defb"/></linearGradient>
+    <linearGradient id="sp-water" x2=".64" y2="1"><stop stop-color="#94f7ff"/><stop offset=".28" stop-color="#47ceff"/><stop offset=".75" stop-color="#33a3f4"/><stop offset="1" stop-color="#9a9cfb"/></linearGradient>
+    <linearGradient id="sp-rose" x2=".4" y2="1"><stop stop-color="#ffc3ce"/><stop offset="1" stop-color="#ff648e"/></linearGradient>
+    <linearGradient id="sp-disc" x2=".8" y2="1"><stop stop-color="#305a87"/><stop offset=".5" stop-color="#8ac3eb"/><stop offset=".52" stop-color="#4c99ca"/><stop offset="1" stop-color="#30537b"/></linearGradient>
+    <g id="sp-shine"><path d="M0-7 Q1-1 6 0Q1 1 0 7Q-1 1-6 0Q-1-1 0-7Z" fill="#fff" stroke="none"/></g>
+    <g id="sp-tap">
+      <path d="M5 19a19 19 0 1 1 38 0a19 19 0 1 1-38 0" fill="url(#sp-water)" stroke="#5296d4"/>
+      <circle cx="24" cy="19" r="13" fill="#e7fdff" stroke="#fff" stroke-width="3"/>
+      <circle cx="24" cy="19" r="8" fill="#2cb1fb" stroke="none"/>
+      <path d="M23 50 9 39Q4 33 9 31Q12 30 18 34L19 20Q20 14 25 16Q28 16 28 21V30Q35 26 38 30Q42 27 47 33Q54 32 54 39L53 48 45 58 24 56Z" fill="#6fadda"/>
+      <path d="M25 53 10 38Q7 34 10 32Q13 31 20 37L20 20Q22 14 26 18L28 30Q32 26 37 30Q43 28 46 33Q52 32 52 38L50 46 44 54Z"/>
+      <path d="M21 52h26v9H21z" fill="url(#sp-water)"/><path d="M23 54h21M30 32v3m8-3v4m7-1v3" fill="none" stroke="#7db7de"/><path d="M46 16h11m-8-5 8 5-8 5" fill="none" stroke="#2a9ada" stroke-width="3"/>
+      <use xlink:href="#sp-shine" x="12" y="9"/>
+    </g>
+    <g id="sp-picture">
+      <rect x="10" y="9" width="50" height="43" rx="4" fill="url(#sp-water)"/>
+      <rect x="4" y="12" width="50" height="44" rx="4"/>
+      <rect x="9" y="16" width="40" height="31" rx="2.3" fill="url(#sp-water)" stroke="#51a3dc"/>
+      <circle cx="20" cy="26" r="5.6" fill="#fff49c" stroke="none"/>
+      <path d="m10 40 8-7 6 4 12-12 12 12v9H10Z" fill="#c8f7ff" stroke="none"/>
+      <path d="M12 46 26 36l8 5 8-8 6 6v7" fill="#fff" stroke="none"/>
+      <path d="M11 51h12m4 0h3M16 12h27" stroke="#8fdafa" fill="none"/>
+      <g transform="rotate(21 48 22)"><path d="M46 6h7v34l-3 9-4-9Z" fill="#fefefe"/><path d="M46 6h7v8h-7z" fill="url(#sp-rose)"/><path d="m47 40 3 8 2-8" fill="#ffcf86" stroke="none"/></g>
+    </g>
+    <g id="sp-subtitle">
+      <path d="M19 16h35q6 0 6 6v26q0 5-6 5h-5l-1 9-13-9H19q-6 0-6-6V21q0-5 6-5Z" fill="url(#sp-water)"/>
+      <path d="M10 7h36q6 0 6 7v23q0 6-6 6H28L16 54v-11h-6q-6 0-6-6V14q0-7 6-7Z"/>
+      <path d="M12 17h27M12 25h32M12 33h18" stroke="#36b8f4" stroke-width="4"/>
+      <path d="M14 11h27" stroke="#fff" stroke-width="3"/><rect x="43" y="4" width="18" height="16" rx="3" fill="url(#sp-water)"/><use xlink:href="#sp-shine" x="52" y="12"/>
+    </g>
+    <g id="sp-voice">
+      <path d="M14 27v5a19 19 0 0 0 38 0v-5h-6v5a13 13 0 0 1-26 0v-5Z" fill="url(#sp-water)"/>
+      <path d="M29 49h8v7H29z" fill="url(#sp-ice)"/><path d="M18 58q15-6 30 0v4H18Z" fill="url(#sp-water)"/>
+      <rect x="19" y="3" width="27" height="39" rx="13" fill="url(#sp-water)"/>
+      <rect x="20" y="4" width="23" height="34" rx="11" fill="url(#sp-ice)" stroke="none"/>
+      <path d="M23 16h7m-7 6h7m-7 6h7M36 16h6m-6 6h6m-6 6h6" stroke="#34acef" stroke-width="2.8"/>
+      <path d="M11 13Q6 18 11 23M6 9Q-1 18 6 27M53 13q5 5 0 10m5-14q8 9 0 18" stroke="#6fdfff" stroke-width="2.6" fill="none"/>
+      <circle cx="35" cy="34" r="2" fill="#ff91a3" stroke="none"/>
+    </g>
+    <g id="sp-album">
+      <rect x="6" y="8" width="42" height="49" rx="3" fill="url(#sp-water)"/><rect x="10" y="6" width="43" height="47" rx="3"/>
+      <path d="M15 11h32v34H15z" fill="#caf1ff" stroke="none"/>
+      <circle cx="30" cy="29" r="18" fill="url(#sp-disc)" stroke="#4883b0"/>
+      <circle cx="30" cy="29" r="14" fill="none" stroke="#fff" opacity=".32"/><circle cx="30" cy="29" r="7" fill="url(#sp-rose)" stroke="white"/><circle cx="30" cy="29" r="2.3" fill="#fff" stroke="none"/>
+      <path d="M45 48V21l16-5v11l-10 3v21c0 9-16 12-18 5q-1-8 12-8Z" fill="url(#sp-water)" stroke="#fff" stroke-width="3.5"/>
+      <path d="M45 48V21l16-5v11l-10 3v21c0 9-16 12-18 5q-1-8 12-8Z" fill="url(#sp-water)" stroke="#4174a3" stroke-width="1.3"/><use xlink:href="#sp-shine" x="17" y="12"/>
+    </g>
+    <g id="sp-camera">
+      <path d="M6 19h12l4-8h19l6 8h10q5 0 5 6v26q0 5-5 5H7q-4 0-4-5V24q0-5 3-5Z" fill="url(#sp-water)"/>
+      <path d="M5 16h11l5-7h19l5 7h10q5 0 5 6v26q0 5-5 5H7q-5 0-5-5V22q0-6 3-6Z"/>
+      <rect x="4" y="23" width="54" height="23" rx="2.5" fill="url(#sp-water)" stroke="none"/><circle cx="31" cy="35" r="17"/><circle cx="31" cy="35" r="12.5" fill="url(#sp-disc)"/><circle cx="31" cy="35" r="8.4" fill="#436493" stroke="#8ef0ff" stroke-width="2"/><circle cx="27" cy="31" r="3.6" fill="white" stroke="none"/>
+      <path d="M9 19h6" stroke="#ff8598" stroke-width="3"/><path d="M7 26h3v16H7z" fill="#a5ecff" stroke="none"/><use xlink:href="#sp-shine" x="51" y="15"/>
+    </g>
+    <g id="sp-library">
+      <path d="M2 13h59l-5 45H6Z" fill="url(#sp-water)" stroke="#257fc2"/>
+      <rect x="9" y="5" width="47" height="43" rx="2" fill="#fbfeff" stroke="#76b0e8"/>
+      <path d="M2 12h16l6 6h34q3 0 2 4l-5 33q0 4-4 4H11q-5 0-5-5L1 17q-1-5 1-5Z" fill="url(#sp-water)" stroke="#5f9ce3"/>
+      <path d="M2 13h15l6 6h34" fill="none" stroke="#b8f4ff" stroke-width="1.4"/><path d="M6 14 42 59H20L5 34ZM42 20h13L26 58H16Z" fill="#fff" opacity=".13" stroke="none"/>
+      <path d="M22 28h7l5 14h10l-4 6H29Z" fill="#fff" stroke="none"/>
+      <path d="M36 11h7m3 0h3" stroke="#a4cef8"/><use xlink:href="#sp-shine" x="39" y="31"/>
+    </g>
+    <g id="sp-mini-tap"><circle cx="22" cy="18" r="17" fill="url(#sp-water)"/><path d="M23 58 7 36q-2-9 9-5l5 4V20q4-11 11-1v11q19-7 24 4v11l-8 13Z"/><path d="M21 50h28v10H21Z" fill="url(#sp-water)"/></g>
+    <g id="sp-mini-subtitle"><path d="M8 8h48q3 0 3 5v32H36L20 57V45H5V13Z"/><path d="M15 20h33M15 31h21" fill="none" stroke="#24b3ec" stroke-width="6"/></g>
+    <g id="sp-mini-voice">
+      <rect x="21" y="3" width="22" height="37" rx="11" fill="url(#sp-water)"/>
+      <path d="M10 27a22 22 0 0 0 44 0M32 49v10m-11 0h22" fill="none" stroke="#306993" stroke-width="8"/>
+      <path d="M10 27a22 22 0 0 0 44 0M32 49v10m-11 0h22" fill="none" stroke="#92edff" stroke-width="3.8"/>
+      <path d="M26 12V20" fill="none" stroke="#efffff" stroke-width="3"/>
+    </g>
+    <g id="sp-mini-camera"><path d="M5 17h12l4-8h22l4 8h12v36H5Z"/><circle cx="32" cy="34" r="13" fill="url(#sp-water)"/><circle cx="27" cy="29" r="4" fill="white" stroke="none"/><circle cx="51" cy="24" r="4" fill="#fa7b94" stroke="none"/></g>
+    <!-- Additional palettes and matching full / compact icon pairs. -->
+    <linearGradient id="sp-gold" x2=".26" y2="1"><stop stop-color="#fff9bc"/><stop offset=".34" stop-color="#ffe968"/><stop offset=".86" stop-color="#ffb34b"/><stop offset="1" stop-color="#fd9054"/></linearGradient>
+    <linearGradient id="sp-sky" x2=".13" y2="1"><stop stop-color="#c2faff"/><stop offset=".37" stop-color="#70e7ff"/><stop offset=".8" stop-color="#409ff6"/><stop offset="1" stop-color="#68adff"/></linearGradient>
+    <linearGradient id="sp-mint" x2=".4" y2="1"><stop stop-color="#b0fff4"/><stop offset=".43" stop-color="#46e9cc"/><stop offset="1" stop-color="#00adcd"/></linearGradient>
+    <linearGradient id="sp-lilac" x2=".7" y2="1"><stop stop-color="#d9eaff"/><stop offset=".58" stop-color="#98c3ff"/><stop offset="1" stop-color="#9c92ff"/></linearGradient>
+    <linearGradient id="sp-lens" x2=".6" y2="1"><stop stop-color="#cae6ff"/><stop offset=".61" stop-color="#77ecff"/><stop offset="1" stop-color="#2795ed"/></linearGradient>
+    <g id="sp-mini-picture">
+      <rect x="4" y="11" width="54" height="44" rx="5"/>
+      <rect x="10" y="17" width="42" height="30" rx="2" fill="url(#sp-sky)" stroke="none"/>
+      <circle cx="20" cy="26" r="5" fill="#fff66e" stroke="none"/>
+      <path d="M10 42 21 34 26 38 39 25 52 39V47H10Z" fill="#fff" stroke="none"/>
+      <g transform="rotate(24 51 20)"><rect x="46" y="3" width="10" height="35" rx="3" fill="url(#sp-gold)"/><rect x="46" y="3" width="10" height="11" rx="2" fill="url(#sp-rose)"/></g>
+    </g>
+    <g id="sp-mini-album">
+      <rect x="4" y="8" width="44" height="47" rx="4"/>
+      <circle cx="26" cy="31" r="18" fill="url(#sp-disc)"/>
+      <circle cx="26" cy="31" r="6" fill="url(#sp-rose)" stroke="#fff" stroke-width="2"/>
+      <path d="M41 46V16L60 11V25L49 28V49C49 63 26 64 27 53Q28 44 41 46Z" fill="url(#sp-sky)" stroke="#fff" stroke-width="4"/>
+      <path d="M41 46V16L60 11V25L49 28V49C49 63 26 64 27 53Q28 44 41 46Z" fill="url(#sp-sky)" stroke="#265e92" stroke-width="2.6"/>
+    </g>
+    <g id="sp-mini-library">
+      <rect x="7" y="7" width="49" height="39" rx="3"/>
+      <path d="M2 14H18L25 21H62L55 57H9Z" fill="url(#sp-sky)"/>
+      <path d="M19 28H29L35 40H46L41 47H28Z" fill="#fff" stroke="none"/>
+    </g>
+    <g id="sp-play">
+      <path d="M15 13Q15 5 23 9L56 29Q62 33 56 38L23 58Q15 62 15 54Z" fill="#5799db"/>
+      <path d="M14 10Q14 4 21 7L55 27Q61 31 55 35L21 55Q14 59 14 52Z" fill="url(#sp-water)"/>
+      <g class="detail"><path d="M18 18V12Q18 10 21 12L43 25" fill="none" stroke="#e5ffff" stroke-width="3"/><path d="M17 32 32 19 44 26 17 49Z" fill="#fff" stroke="none" opacity=".22"/><g transform="translate(24 34) scale(0.77)"><use xlink:href="#sp-shine" x="0" y="0"/></g></g>
+    </g>
+    <g id="sp-mini-play">
+      <path d="M12 10Q12 3 20 7L56 28Q62 32 56 36L20 57Q12 61 12 54Z" fill="url(#sp-water)"/>
+      <path d="M17 21V12L39 25" fill="none" stroke="#fff" stroke-width="3.2"/>
+    </g>
+    <g id="sp-pause">
+      <rect x="11" y="11" width="16" height="47" rx="5" fill="#65a3da"/>
+      <rect x="38" y="11" width="16" height="47" rx="5" fill="#65a3da"/>
+      <rect x="10" y="7" width="16" height="47" rx="5" fill="url(#sp-water)"/>
+      <rect x="37" y="7" width="16" height="47" rx="5" fill="url(#sp-water)"/>
+      <g class="detail"><path d="M14 20V13Q14 11 16 11H21M41 20V13Q41 11 43 11H48" fill="none" stroke="#e4ffff" stroke-width="2.6"/><path d="M11 32 25 19V30L11 43ZM38 32 52 19V30L38 43Z" fill="#fff" stroke="none" opacity=".23"/><g transform="translate(47 41) scale(0.61)"><use xlink:href="#sp-shine" x="0" y="0"/></g></g>
+    </g>
+    <g id="sp-mini-pause">
+      <rect x="9" y="7" width="17" height="50" rx="4" fill="url(#sp-water)"/>
+      <rect x="38" y="7" width="17" height="50" rx="4" fill="url(#sp-water)"/>
+      <path d="M14 14H20M43 14H49" fill="none" stroke="#dcffff" stroke-width="3"/>
+    </g>
+    <g id="sp-replay">
+      <path d="M14 13A27 27 0 1 1 6 40Q5 35 10 34Q14 33 16 38A17 17 0 1 0 22 20L27 26 4 28 7 5Z" fill="url(#sp-sky)"/>
+      <path d="M27 24Q27 21 30 23L43 31Q46 33 43 35L30 43Q27 45 27 42Z" fill="url(#sp-gold)"/>
+      <g class="detail"><path d="M21 12A23 23 0 0 1 51 20M9 13 8 21" fill="none" stroke="#e2fcff" stroke-width="2"/><g transform="translate(51 42) scale(0.72)"><use xlink:href="#sp-shine" x="0" y="0"/></g></g>
+    </g>
+    <g id="sp-mini-replay">
+      <path d="M15 11A28 28 0 1 1 5 41Q5 33 14 36L17 40A16 16 0 1 0 25 20L30 26 3 28 6 3Z" fill="url(#sp-water)"/>
+      <path d="M25 21 45 33 25 45Z" fill="url(#sp-gold)"/>
+    </g>
+    <g id="sp-screen-stand">
+      <path d="M26 44H39L41 55 49 57Q52 60 48 61H15Q11 60 14 57L23 55Z" fill="url(#sp-ice)"/>
+      <path d="M26 55H39" fill="none" stroke="#80c3f3" stroke-width="2"/>
+    </g>
+    <g id="sp-wallpaper">
+      <use xlink:href="#sp-screen-stand" x="0" y="0"/>
+      <rect x="2" y="8" width="60" height="42" rx="5" fill="url(#sp-ice)"/>
+      <rect x="6" y="12" width="52" height="31" rx="2" fill="url(#sp-sky)" stroke="#4f9dd6" stroke-width="1.2"/>
+      <circle cx="19" cy="22" r="6" fill="#fff5a3" stroke="none"/>
+      <path d="M7 36 20 29 27 34 40 21 57 34V42H7Z" fill="#d4fbff" stroke="none"/>
+      <path d="M7 40 24 32 35 37 45 30 57 36V42H7Z" fill="#fff" stroke="none"/>
+      <circle cx="32" cy="46" r="1.5" fill="#42bfea" stroke="none"/>
+      <path d="M55 28Q56 40 64 40Q56 41 54 53Q52 42 43 40Q52 39 55 28Z" fill="url(#sp-gold)" stroke="#cc873c" stroke-width="1.25"/>
+      <g class="detail"><g transform="translate(43 17) scale(0.8)"><use xlink:href="#sp-shine" x="0" y="0"/></g><path d="M11 15H25" fill="none" stroke="#fff" stroke-width="1.7"/></g>
+    </g>
+    <g id="sp-mini-wallpaper">
+      <path d="M25 44H39L42 55 49 58H15L22 55Z" fill="url(#sp-ice)"/>
+      <rect x="2" y="7" width="60" height="42" rx="4"/>
+      <rect x="7" y="12" width="50" height="30" rx="2" fill="url(#sp-sky)" stroke="none"/>
+      <circle cx="19" cy="21" r="5" fill="url(#sp-gold)" stroke="none"/>
+      <path d="M8 37 19 30 25 34 37 21 55 37V42H8Z" fill="#fff" stroke="none"/>
+      <path d="M52 26 55 35 63 39 55 42 51 53 48 43 38 39 48 35Z" fill="url(#sp-gold)" stroke="#d18440" stroke-width="2.1"/>
+    </g>
+    <g id="sp-speaker">
+      <rect x="3" y="23" width="21" height="21" rx="5" fill="url(#sp-lilac)"/>
+      <path d="M7 22H17L32 10Q36 7 36 13V52Q36 57 32 54L17 42H7Q3 42 3 38V26Q3 22 7 22Z" fill="url(#sp-ice)"/>
+      <path d="M17 22 32 10Q36 7 36 13V52Q36 57 32 54L17 42Z" fill="url(#sp-sky)"/>
+      <path d="M22 24 30 18" fill="none" stroke="#efffff" stroke-width="2.6"/>
+      <path d="M8 27H12" fill="none" stroke="#6fc9f8" stroke-width="2"/>
+    </g>
+    <g id="sp-sound">
+      <use xlink:href="#sp-speaker" x="0" y="0"/>
+      <path d="M44 22Q53 32 44 42M51 12Q69 32 51 52" fill="none" stroke="#3974a1" stroke-width="7"/>
+      <path d="M44 22Q53 32 44 42M51 12Q69 32 51 52" fill="none" stroke="#83eaff" stroke-width="3.6"/>
+      <g class="detail"><g transform="translate(13 17) scale(0.61)"><use xlink:href="#sp-shine" x="0" y="0"/></g></g>
+    </g>
+    <g id="sp-mute">
+      <use xlink:href="#sp-speaker" x="0" y="0"/>
+      <path d="M43 24 59 40M59 24 43 40" fill="none" stroke="#ad4669" stroke-width="8"/>
+      <path d="M43 24 59 40M59 24 43 40" fill="none" stroke="#ff93a9" stroke-width="4.4"/>
+    </g>
+    <g id="sp-mini-sound">
+      <path d="M7 22H17L32 10Q36 7 36 13V52Q36 57 32 54L17 42H7Q3 42 3 38V26Q3 22 7 22Z" fill="url(#sp-sky)"/>
+      <rect x="3" y="21" width="13" height="22" rx="4" fill="url(#sp-ice)"/>
+      <path d="M44 23Q51 32 44 41M52 13Q67 32 52 51" fill="none" stroke="#278fce" stroke-width="6"/>
+    </g>
+    <g id="sp-mini-mute">
+      <path d="M7 22H17L32 10Q36 7 36 13V52Q36 57 32 54L17 42H7Q3 42 3 38V26Q3 22 7 22Z" fill="url(#sp-ice)"/>
+      <rect x="3" y="21" width="13" height="22" rx="4" fill="url(#sp-lilac)"/>
+      <path d="M43 23 60 40M60 23 43 40" fill="none" stroke="#c43e68" stroke-width="9"/>
+      <path d="M43 23 60 40M60 23 43 40" fill="none" stroke="#ff91a8" stroke-width="4.5"/>
+    </g>
+    <g id="sp-settings">
+      <path d="M23.35 11.12 26.9 9.98 26.64 3.3 37.36 3.3 37.1 9.98 40.65 11.12 43.96 12.82 48.51 7.91 56.09 15.49 51.18 20.04 52.88 23.35 54.02 26.9 60.7 26.64 60.7 37.36 54.02 37.1 52.88 40.65 51.18 43.96 56.09 48.51 48.51 56.09 43.96 51.18 40.65 52.88 37.1 54.02 37.36 60.7 26.64 60.7 26.9 54.02 23.35 52.88 20.04 51.18 15.49 56.09 7.91 48.51 12.82 43.96 11.12 40.65 9.98 37.1 3.3 37.36 3.3 26.64 9.98 26.9 11.12 23.35 12.82 20.04 7.91 15.49 15.49 7.91 20.04 12.82Z" fill="url(#sp-water)"/>
+      <circle cx="32" cy="32" r="18" fill="url(#sp-ice)" stroke="#3382be" stroke-width="1.7"/>
+      <circle cx="32" cy="32" r="11" fill="url(#sp-disc)"/>
+      <circle cx="32" cy="31" r="8" fill="url(#sp-sky)" stroke="none"/>
+      <g class="detail"><path d="M28 7H36M7 29V35M45 17 49 13M15 13 19 17" fill="none" stroke="#cefcff" stroke-width="2.3"/><g transform="translate(29 28) scale(0.7)"><use xlink:href="#sp-shine" x="0" y="0"/></g><g transform="translate(47 46) scale(0.68)"><use xlink:href="#sp-shine" x="0" y="0"/></g></g>
+    </g>
+    <g id="sp-mini-settings">
+      <path d="M23.35 11.12 26.9 9.98 26.64 3.3 37.36 3.3 37.1 9.98 40.65 11.12 43.96 12.82 48.51 7.91 56.09 15.49 51.18 20.04 52.88 23.35 54.02 26.9 60.7 26.64 60.7 37.36 54.02 37.1 52.88 40.65 51.18 43.96 56.09 48.51 48.51 56.09 43.96 51.18 40.65 52.88 37.1 54.02 37.36 60.7 26.64 60.7 26.9 54.02 23.35 52.88 20.04 51.18 15.49 56.09 7.91 48.51 12.82 43.96 11.12 40.65 9.98 37.1 3.3 37.36 3.3 26.64 9.98 26.9 11.12 23.35 12.82 20.04 7.91 15.49 15.49 7.91 20.04 12.82Z" fill="url(#sp-sky)" stroke="#276697" stroke-width="3.5"/>
+      <circle cx="32" cy="32" r="12" fill="url(#sp-ice)" stroke="#276697" stroke-width="4.4"/>
+    </g>
+    <g id="sp-maximize">
+      <rect x="5" y="8" width="54" height="48" rx="5" fill="url(#sp-water)"/>
+      <rect x="5" y="6" width="54" height="47" rx="5" fill="url(#sp-ice)"/>
+      <path d="M5 18V11Q5 6 10 6H54Q59 6 59 11V18Z" fill="url(#sp-water)"/>
+      <path d="M15 34V26H25M48 35V44H38" fill="none" stroke="#258fda" stroke-width="3.6"/>
+      <g class="detail"><circle cx="12" cy="12" r="2" fill="white" stroke="none"/><circle cx="19" cy="12" r="2" fill="white" stroke="none"/><path d="M29 36 24 41M34 31 39 26" fill="none" stroke="#a0d6fc" stroke-width="3"/></g>
+    </g>
+    <g id="sp-mini-maximize">
+      <rect x="4" y="7" width="56" height="50" rx="5" fill="url(#sp-sky)"/>
+      <rect x="10" y="21" width="44" height="29" rx="2" fill="white" stroke="#3877ad" stroke-width="2"/>
+      <path d="M11 14H22" fill="none" stroke="#fff" stroke-width="3.3"/>
+    </g>
+    <g id="sp-restore">
+      <rect x="16" y="4" width="44" height="41" rx="5" fill="url(#sp-water)"/>
+      <rect x="21" y="14" width="34" height="26" rx="2" fill="#ecfdff" stroke="none"/>
+      <rect x="4" y="20" width="44" height="40" rx="5" fill="url(#sp-lilac)"/>
+      <rect x="4" y="17" width="44" height="40" rx="5" fill="url(#sp-ice)"/>
+      <path d="M4 28V22Q4 17 9 17H43Q48 17 48 22V28Z" fill="url(#sp-water)"/>
+      <g class="detail"><circle cx="11" cy="23" r="1.9" fill="white" stroke="none"/><circle cx="17" cy="23" r="1.9" fill="white" stroke="none"/><path d="M11 35H30M11 42H22" fill="none" stroke="#86ccf8" stroke-width="2.5"/></g>
+    </g>
+    <g id="sp-mini-restore">
+      <rect x="19" y="4" width="42" height="40" rx="5" fill="url(#sp-sky)"/>
+      <rect x="3" y="20" width="43" height="40" rx="5" fill="url(#sp-ice)"/>
+      <path d="M4 31V24Q4 20 9 20H41Q46 20 46 24V31Z" fill="url(#sp-sky)"/>
+    </g>
+    <g id="sp-eye-base">
+      <path d="M3 32Q13 13 32 13Q51 13 61 32Q51 51 32 51Q13 51 3 32Z" fill="url(#sp-ice)"/><circle cx="32" cy="32" r="16" fill="url(#sp-water)"/><circle cx="32" cy="32" r="9" fill="#2d547e" stroke="none"/><circle cx="27" cy="27" r="4" fill="#fff" stroke="none"/>
+    </g>
+    <g id="sp-eye">
+      <use xlink:href="#sp-eye-base" x="0" y="0"/>
+      <g class="detail"><circle cx="39" cy="37" r="2" fill="#fff" stroke="none"/><g transform="translate(49 14) scale(0.7)"><use xlink:href="#sp-shine" x="0" y="0"/></g></g>
+    </g>
+    <g id="sp-hide">
+      <use xlink:href="#sp-eye-base" x="0" y="0"/>
+      <path d="M12 54 53 10" fill="none" stroke="#fff" stroke-width="12"/>
+      <path d="M12 54 53 10" fill="none" stroke="#ad476d" stroke-width="8.5"/>
+      <path d="M12 54 53 10" fill="none" stroke="#ff89a7" stroke-width="5"/>
+    </g>
+    <g id="sp-heart">
+      <g transform="translate(0 3)"><path d="M32 57C22 49 3 38 3 21C3 8 20 1 30 13L32 16 35 12C46 1 61 9 61 22C61 37 43 50 32 57Z" fill="#dd5687" stroke="#9c496c"/></g>
+      <path d="M32 57C22 49 3 38 3 21C3 8 20 1 30 13L32 16 35 12C46 1 61 9 61 22C61 37 43 50 32 57Z" fill="url(#sp-rose)" stroke="#ac496b"/>
+      <path d="M10 24Q8 16 17 13" fill="none" stroke="#fff" stroke-width="3.6"/>
+      <g class="detail"><circle cx="23" cy="14" r="1.8" fill="#fff" stroke="none"/><path d="M36 41Q46 35 56 20Q55 34 34 49Z" fill="#ffb8cc" stroke="none"/><g transform="translate(50 17) scale(0.63)"><use xlink:href="#sp-shine" x="0" y="0"/></g></g>
+    </g>
+    <g id="sp-heartoff">
+      <path d="M32 55C24 48 6 37 6 22C6 10 21 4 30 15L32 18 35 14C45 4 58 11 58 23C58 36 42 48 32 55Z" fill="none" stroke="#255a8d" stroke-width="8.7"/>
+      <path d="M32 55C24 48 6 37 6 22C6 10 21 4 30 15L32 18 35 14C45 4 58 11 58 23C58 36 42 48 32 55Z" fill="none" stroke="#f7fdff" stroke-width="4.7"/>
+    </g>
+    <g id="sp-mini-heart">
+      <path d="M32 57C22 49 3 38 3 21C3 8 20 1 30 13L32 16 35 12C46 1 61 9 61 22C61 37 43 50 32 57Z" fill="url(#sp-rose)" stroke="#b13a6a" stroke-width="3.6"/>
+      <path d="M11 23Q10 16 18 14" fill="none" stroke="#fff" stroke-width="4"/>
+    </g>
+    <g id="sp-mini-heartoff">
+      <path d="M32 54C24 47 7 37 7 22C7 10 21 5 30 16L32 19 35 15C45 5 57 11 57 23C57 36 42 47 32 54Z" fill="none" stroke="#245784" stroke-width="11.5"/>
+      <path d="M32 54C24 47 7 37 7 22C7 10 21 5 30 16L32 19 35 15C45 5 57 11 57 23C57 36 42 47 32 54Z" fill="none" stroke="#fff" stroke-width="5.8"/>
+    </g>
+    <g id="sp-step">
+      <g transform="translate(-6 0)"><path d="M13 10Q13 6 17 8L47 28Q52 31 47 35L17 55Q13 58 13 52Z" fill="url(#sp-water)"/></g>
+      <rect x="46" y="8" width="11" height="47" rx="4" fill="url(#sp-sky)"/>
+      <path d="M11 21V14L29 26" fill="none" stroke="#d7ffff" stroke-width="2.4"/>
+      <path d="M50 13V25" fill="none" stroke="#dbffff" stroke-width="2.4"/>
+    </g>
+    <g id="sp-previous">
+      <g transform="translate(64 0) scale(-1 1)"><use xlink:href="#sp-step" x="0" y="0"/></g>
+    </g>
+    <g id="sp-next">
+      <use xlink:href="#sp-step" x="0" y="0"/>
+    </g>
+    <g id="sp-close">
+      <g transform="translate(0 2.5)"><path d="M15 6Q17 4 20 7L32 19 44 7Q47 4 50 7L57 14Q60 17 57 20L45 32 57 44Q60 47 57 50L50 57Q47 60 44 57L32 45 20 57Q17 60 14 57L7 50Q4 47 7 44L19 32 7 20Q4 17 7 14Z" fill="#cf4270" stroke="#a94b6e"/></g>
+      <path d="M15 6Q17 4 20 7L32 19 44 7Q47 4 50 7L57 14Q60 17 57 20L45 32 57 44Q60 47 57 50L50 57Q47 60 44 57L32 45 20 57Q17 60 14 57L7 50Q4 47 7 44L19 32 7 20Q4 17 7 14Z" fill="url(#sp-rose)" stroke="#ab4169"/>
+      <g class="detail"><path d="M11 16 16 11 26 21M39 18 46 11 49 14" fill="none" stroke="#fff3f8" stroke-width="2.6"/><g transform="translate(48 46) scale(0.57)"><use xlink:href="#sp-shine" x="0" y="0"/></g></g>
+    </g>
+    <g id="sp-mini-close">
+      <path d="M15 6Q17 4 20 7L32 19 44 7Q47 4 50 7L57 14Q60 17 57 20L45 32 57 44Q60 47 57 50L50 57Q47 60 44 57L32 45 20 57Q17 60 14 57L7 50Q4 47 7 44L19 32 7 20Q4 17 7 14Z" fill="url(#sp-rose)" stroke="#a53b66" stroke-width="3.5"/>
+    </g>
+    <g id="sp-back">
+      <g transform="translate(64 2) scale(-1 1)"><path d="M32 11Q32 5 38 9L59 27Q64 32 59 36L38 54Q32 59 32 53V42H7Q3 42 3 38V25Q3 21 7 21H32Z" fill="#418fd2"/><g transform="translate(0 -2)"><path d="M32 11Q32 5 38 9L59 27Q64 32 59 36L38 54Q32 59 32 53V42H7Q3 42 3 38V25Q3 21 7 21H32Z" fill="url(#sp-water)"/></g><path d="M8 25H36V13L48 23" fill="none" stroke="#d4fbff" stroke-width="3"/></g>
+    </g>
+    <g id="sp-search">
+      <path d="M38 38 56 56" fill="none" stroke="#336993" stroke-width="13"/>
+      <path d="M38 38 56 56" fill="none" stroke="#ffc864" stroke-width="8"/>
+      <circle cx="26" cy="26" r="22" fill="url(#sp-ice)"/>
+      <circle cx="26" cy="26" r="16.6" fill="url(#sp-lens)" stroke="#3b89b5" stroke-width="1.6"/>
+      <path d="M15 25Q16 17 25 15" fill="none" stroke="#fff" stroke-width="3.4"/>
+      <g class="detail"><g transform="translate(31 34) scale(0.8)"><use xlink:href="#sp-shine" x="0" y="0"/></g><path d="M49 45 45 49" fill="none" stroke="#fff" stroke-width="1.8"/></g>
+    </g>
+    <g id="sp-mini-search">
+      <path d="M37 37 56 56" fill="none" stroke="#2d6394" stroke-width="13"/>
+      <path d="M37 37 56 56" fill="none" stroke="#ffca66" stroke-width="6"/>
+      <circle cx="26" cy="26" r="21" fill="url(#sp-sky)" stroke="#296996" stroke-width="4.6"/>
+      <path d="M14 25Q16 16 24 15" fill="none" stroke="#fff" stroke-width="4.5"/>
+    </g>
+    <g id="sp-filter">
+      <path d="M5 8H59Q63 8 60 13L39 36V52L26 60V36L4 13Q1 8 5 8Z" fill="url(#sp-water)"/>
+      <path d="M4 11H60L52 20H12Z" fill="url(#sp-ice)"/>
+      <path d="M26 36H39V44L26 51Z" fill="#4099ef" stroke="none"/>
+      <rect x="3" y="6" width="58" height="11" rx="5" fill="url(#sp-ice)"/>
+      <path d="M18 23 29 35V43" fill="none" stroke="#e4fbff" stroke-width="2.6"/>
+      <g class="detail"><path d="M8 11H21" fill="none" stroke="#8fdafb" stroke-width="2"/><g transform="translate(44 23) scale(0.78)"><use xlink:href="#sp-shine" x="0" y="0"/></g><circle cx="28" cy="11" r="1.4" fill="#8fdafb" stroke="none"/></g>
+    </g>
+    <g id="sp-mini-filter">
+      <path d="M5 8H59Q63 8 60 13L39 36V52L26 60V36L4 13Q1 8 5 8Z" fill="url(#sp-water)"/>
+      <rect x="3" y="6" width="58" height="11" rx="4" fill="url(#sp-ice)"/>
+      <path d="M16 20 29 35V42" fill="none" stroke="#e4fbff" stroke-width="3"/>
+    </g>
+    <g id="sp-shuffle-down">
+      <path d="M7 11C28 11 34 44 45 44V36L62 49 45 62V54C24 54 21 22 7 22Q3 22 3 17Q3 11 7 11Z" fill="url(#sp-lilac)"/>
+      <path d="M8 15Q16 15 22 23M42 48H49" fill="none" stroke="#efffff" stroke-width="2"/>
+    </g>
+    <g id="sp-shuffle-up">
+      <path d="M7 54C28 54 34 21 45 21V29L62 16 45 3V11C24 11 21 43 7 43Q3 43 3 49Q3 54 7 54Z" fill="url(#sp-water)"/>
+      <path d="M5 48C24 49 26 15 47 15H51" fill="none" stroke="#e4ffff" stroke-width="2.5"/>
+    </g>
+    <g id="sp-random">
+      <use xlink:href="#sp-shuffle-down" x="0" y="0"/>
+      <path d="M26 40 36 26" fill="none" stroke="#fff" stroke-width="14"/>
+      <use xlink:href="#sp-shuffle-up" x="0" y="0"/>
+      <g class="detail"><g transform="translate(47 45) scale(0.61)"><use xlink:href="#sp-shine" x="0" y="0"/></g></g>
+    </g>
+    <g id="sp-mini-random">
+      <use xlink:href="#sp-shuffle-down" x="0" y="0"/>
+      <use xlink:href="#sp-shuffle-up" x="0" y="0"/>
+    </g>
+    <g id="sp-clear-eraser">
+      <path d="M5 40 37 7Q41 3 45 7L58 20Q62 24 58 28L29 57H18L5 44Q3 42 5 40Z" fill="url(#sp-rose)"/>
+      <path d="M5 40 19 25 40 46 29 57H18L5 44Q3 42 5 40Z" fill="url(#sp-ice)"/>
+    </g>
+    <g id="sp-clear">
+      <use xlink:href="#sp-clear-eraser" x="0" y="0"/>
+      <path d="M53 17 59 23Q60 25 56 29L38 47 30 40Z" fill="#ff5998" stroke="none"/>
+      <path d="M24 26 41 9 46 14" fill="none" stroke="#fff" stroke-width="2.8"/>
+      <path d="M11 39 18 32" fill="none" stroke="#a2d6f7" stroke-width="2"/>
+      <path d="M15 58H60" fill="none" stroke="#3974a1" stroke-width="3"/>
+      <g class="detail"><g transform="translate(44 21) scale(0.75)"><use xlink:href="#sp-shine" x="0" y="0"/></g><rect x="43" y="49" width="6" height="4" rx="2" fill="url(#sp-rose)"/><circle cx="55" cy="48" r="3" fill="url(#sp-ice)"/></g>
+    </g>
+    <g id="sp-mini-clear">
+      <use xlink:href="#sp-clear-eraser" x="0" y="0"/>
+      <path d="M16 58H59" fill="none" stroke="#3974a1" stroke-width="4"/>
+    </g>
+    <g id="sp-check">
+      <g transform="translate(0 3)"><path d="M4 32 13 23 25 35 50 8Q52 6 55 8L61 15Q63 17 60 20L29 55Q25 59 22 55L4 37Q1 34 4 32Z" fill="#259fb5"/></g>
+      <path d="M4 32 13 23 25 35 50 8Q52 6 55 8L61 15Q63 17 60 20L29 55Q25 59 22 55L4 37Q1 34 4 32Z" fill="url(#sp-mint)"/>
+      <path d="M8 34 13 29 24 40 50 12" fill="none" stroke="#e3ffff" stroke-width="2.6"/>
+      <g class="detail"><g transform="translate(49 23) scale(0.65)"><use xlink:href="#sp-shine" x="0" y="0"/></g><circle cx="26" cy="48" r="2" fill="#9bfbf5" stroke="none"/></g>
+    </g>
+    <g id="sp-mini-check">
+      <path d="M4 32 13 23 25 35 50 8Q52 6 55 8L61 15Q63 17 60 20L29 55Q25 59 22 55L4 37Q1 34 4 32Z" fill="url(#sp-mint)" stroke="#1a718b" stroke-width="4"/>
+      <path d="M8 34 13 29 24 40 50 12" fill="none" stroke="#e3ffff" stroke-width="2.8"/>
+    </g>
+    <g id="sp-warning">
+      <g transform="translate(0 2)"><path d="M26 8Q32 -2 38 8L61 49Q66 58 56 58H8Q-2 58 3 49Z" fill="#ee9050" stroke="#9e672b"/></g>
+      <path d="M26 8Q32 -2 38 8L61 49Q66 58 56 58H8Q-2 58 3 49Z" fill="url(#sp-gold)" stroke="#b86a2a"/>
+      <path d="M9 46 30 9Q32 6 34 9L42 23" fill="none" stroke="#fffbd1" stroke-width="3"/>
+      <rect x="28" y="19" width="8" height="21" rx="4" fill="#754322" stroke="none"/>
+      <circle cx="32" cy="48" r="4.4" fill="#754322" stroke="none"/>
+      <g class="detail"><g transform="translate(48 43) scale(0.78)"><use xlink:href="#sp-shine" x="0" y="0"/></g></g>
+    </g>
+    <g id="sp-mini-warning">
+      <path d="M26 8Q32 -2 38 8L61 49Q66 58 56 58H8Q-2 58 3 49Z" fill="url(#sp-gold)" stroke="#a45d22" stroke-width="3.6"/>
+      <rect x="27" y="19" width="10" height="21" rx="4" fill="#754322" stroke="none"/>
+      <circle cx="32" cy="48" r="5" fill="#754322" stroke="none"/>
+    </g>
+    <g id="sp-info">
+      <circle cx="32" cy="33" r="28" fill="#478fce"/>
+      <circle cx="32" cy="30" r="28" fill="url(#sp-water)"/>
+      <path d="M10 23A23 23 0 0 1 36 8" fill="none" stroke="#e4ffff" stroke-width="2.8"/>
+      <circle cx="32" cy="19" r="5.4" fill="url(#sp-ice)" stroke="#3974a1" stroke-width="1.3"/>
+      <path d="M26 28H36V44H41V49H23V44H28V33H26Q21 30 26 28Z" fill="url(#sp-ice)" stroke="#3974a1" stroke-width="1.3"/>
+      <g class="detail"><g transform="translate(47 16) scale(0.72)"><use xlink:href="#sp-shine" x="0" y="0"/></g><g transform="translate(13 37) scale(0.52)"><use xlink:href="#sp-shine" x="0" y="0"/></g></g>
+    </g>
+    <g id="sp-mini-info">
+      <circle cx="32" cy="32" r="29" fill="url(#sp-water)" stroke="#346ca3" stroke-width="3"/>
+      <circle cx="32" cy="18" r="5.8" fill="#fff" stroke="none"/>
+      <rect x="27" y="28" width="10" height="23" rx="3" fill="#fff" stroke="none"/>
+    </g>
+    <g id="sp-folder-base">
+      <path d="M3 14Q3 8 9 8H24L32 15H51Q56 15 56 21V49Q56 55 50 55H8Q3 55 3 48Z" fill="url(#sp-gold)" stroke="#a46b2a"/>
+      <rect x="10" y="20" width="42" height="30" rx="4" fill="url(#sp-ice)"/>
+      <path d="M10 30Q11 26 16 26H57Q63 26 61 32L56 53Q55 57 49 57H9Q3 57 5 51Z" fill="url(#sp-gold)" stroke="#b37430"/>
+    </g>
+    <g id="sp-folder">
+      <use xlink:href="#sp-folder-base" x="0" y="0"/>
+      <path d="M9 49 14 30H54" fill="none" stroke="#fff8cd" stroke-width="2.8"/>
+      <path d="M8 13H21" fill="none" stroke="#fff" stroke-width="2"/>
+      <g class="detail"><path d="M21 32 39 32 24 53H11Z" fill="#fff" stroke="none" opacity=".23"/><g transform="translate(51 38) scale(0.78)"><use xlink:href="#sp-shine" x="0" y="0"/></g><circle cx="45" cy="47" r="1.5" fill="#fff" stroke="none"/></g>
+    </g>
+    <g id="sp-mini-folder">
+      <use xlink:href="#sp-folder-base" x="0" y="0"/>
+      <path d="M15 31H51" fill="none" stroke="#fff8cd" stroke-width="3"/>
+    </g>
+    <g id="sp-refresh">
+      <path d="M4 28C8 6 35 -5 51 12L58 5 60 28 37 26 44 20C33 10 18 17 15 29Q14 33 8 32Q3 32 4 28Z" fill="url(#sp-water)"/>
+      <g transform="rotate(180 32 32)"><path d="M4 28C8 6 35 -5 51 12L58 5 60 28 37 26 44 20C33 10 18 17 15 29Q14 33 8 32Q3 32 4 28Z" fill="url(#sp-mint)"/></g>
+      <path d="M9 27Q18 3 41 10M55 38Q46 60 23 54" fill="none" stroke="#dfffff" stroke-width="2.4"/>
+      <g class="detail"><g transform="translate(47 20) scale(0.64)"><use xlink:href="#sp-shine" x="0" y="0"/></g><g transform="translate(16 44) scale(0.7)"><use xlink:href="#sp-shine" x="0" y="0"/></g></g>
+    </g>
+    <g id="sp-mini-refresh">
+      <path d="M4 28C8 6 35 -5 51 12L58 5 60 28 37 26 44 20C33 10 18 17 15 29Q14 33 8 32Q3 32 4 28Z" fill="url(#sp-water)"/>
+      <g transform="rotate(180 32 32)"><path d="M4 28C8 6 35 -5 51 12L58 5 60 28 37 26 44 20C33 10 18 17 15 29Q14 33 8 32Q3 32 4 28Z" fill="url(#sp-mint)"/></g>
+    </g>
+    <g id="sp-tray">
+      <path d="M4 41Q4 37 9 37Q14 37 14 41V49H50V41Q50 37 55 37Q60 37 60 41V54Q60 60 54 60H10Q4 60 4 54Z" fill="url(#sp-ice)"/>
+    </g>
+    <g id="sp-download">
+      <use xlink:href="#sp-tray" x="0" y="0"/>
+      <g transform="translate(0 2)"><path d="M24 6Q24 3 27 3H37Q40 3 40 6V26H51L32 46 13 26H24Z" fill="#3e90d8"/></g>
+      <path d="M24 6Q24 3 27 3H37Q40 3 40 6V26H51L32 46 13 26H24Z" fill="url(#sp-water)"/>
+      <path d="M28 26V7H35M21 29 30 38" fill="none" stroke="#e4ffff" stroke-width="2.7"/>
+      <g class="detail"><circle cx="54" cy="54" r="2" fill="#27bad7" stroke="none"/><path d="M10 55H32" fill="none" stroke="#9ed4fc" stroke-width="2"/><g transform="translate(38 16) scale(0.6)"><use xlink:href="#sp-shine" x="0" y="0"/></g></g>
+    </g>
+    <g id="sp-mini-download">
+      <use xlink:href="#sp-tray" x="0" y="0"/>
+      <path d="M24 6Q24 3 27 3H37Q40 3 40 6V26H51L32 46 13 26H24Z" fill="url(#sp-water)"/>
+    </g>
+    <g id="sp-home-base">
+      <rect x="43" y="8" width="10" height="18" rx="2" fill="url(#sp-rose)"/>
+      <path d="M10 27 32 10 54 27V55Q54 59 49 59H15Q10 59 10 55Z" fill="url(#sp-ice)"/>
+      <path d="M3 27 28 6Q32 3 36 6L61 27Q63 29 61 32L57 36 32 16 7 36 3 32Q1 30 3 27Z" fill="url(#sp-water)"/>
+      <rect x="25" y="36" width="14" height="23" rx="2" fill="url(#sp-gold)"/>
+    </g>
+    <g id="sp-home">
+      <use xlink:href="#sp-home-base" x="0" y="0"/>
+      <path d="M8 27 32 8 48 21" fill="none" stroke="#e1ffff" stroke-width="2.5"/>
+      <rect x="27" y="25" width="10" height="7" rx="2" fill="url(#sp-sky)"/>
+      <circle cx="35" cy="48" r="1.6" fill="#9a6c3a" stroke="none"/>
+      <g class="detail"><g transform="translate(49 31) scale(0.74)"><use xlink:href="#sp-shine" x="0" y="0"/></g><path d="M14 45V54H22" fill="none" stroke="#a2d7fc" stroke-width="2"/></g>
+    </g>
+    <g id="sp-mini-home">
+      <use xlink:href="#sp-home-base" x="0" y="0"/>
+      <path d="M8 27 32 8 48 21" fill="none" stroke="#d5ffff" stroke-width="2.8"/>
+    </g>
+    <g id="sp-book">
+      <path d="M2 16Q20 13 32 20Q45 13 62 16V56Q45 53 36 60H28Q19 53 2 56Z" fill="url(#sp-water)"/>
+      <path d="M5 10Q18 6 32 16Q46 6 59 10V50Q45 46 32 56Q19 46 5 50Z" fill="url(#sp-ice)"/>
+      <path d="M32 17V54" fill="none" stroke="#599ed4" stroke-width="2.2"/>
+      <path d="M42 11 51 9V31L46 26 42 31Z" fill="url(#sp-rose)" stroke="#b75076"/>
+    </g>
+    <g id="sp-story">
+      <use xlink:href="#sp-book" x="0" y="0"/>
+      <path d="M10 21Q17 19 26 24M10 28Q17 26 26 31M10 35Q16 34 20 36M39 37Q46 33 54 34M39 44Q44 41 48 41" fill="none" stroke="#66b7eb" stroke-width="2.6"/>
+      <g class="detail"><g transform="translate(21 12) scale(0.69)"><use xlink:href="#sp-shine" x="0" y="0"/></g><g transform="translate(53 45) scale(0.65)"><use xlink:href="#sp-shine" x="0" y="0"/></g></g>
+    </g>
+    <g id="sp-mini-story">
+      <use xlink:href="#sp-book" x="0" y="0"/>
+      <path d="M11 22Q17 21 25 25M11 32Q17 31 25 35" fill="none" stroke="#629fde" stroke-width="3.8"/>
+    </g>
+    <g id="sp-star">
+      <g transform="translate(0 2)"><path d="M29 5Q32 0 35 5L42 21 59 23Q64 24 60 28L48 40 51 57Q51 61 47 59L32 51 17 59Q13 61 13 57L16 40 4 28Q0 24 5 23L22 21Z" fill="#f89a4a" stroke="#b56c36"/></g>
+      <path d="M29 5Q32 0 35 5L42 21 59 23Q64 24 60 28L48 40 51 57Q51 61 47 59L32 51 17 59Q13 61 13 57L16 40 4 28Q0 24 5 23L22 21Z" fill="url(#sp-gold)" stroke="#b56c36"/>
+      <path d="M10 26 25 24 32 8 35 15" fill="none" stroke="#fffdeb" stroke-width="2.7"/>
+      <g class="detail"><g transform="translate(42 31) scale(0.95)"><use xlink:href="#sp-shine" x="0" y="0"/></g><path d="M32 46 44 39 47 53Z" fill="#ffd57b" stroke="none"/><circle cx="26" cy="29" r="2" fill="#fff" stroke="none"/></g>
+    </g>
+    <g id="sp-mini-star">
+      <path d="M29 5Q32 0 35 5L42 21 59 23Q64 24 60 28L48 40 51 57Q51 61 47 59L32 51 17 59Q13 61 13 57L16 40 4 28Q0 24 5 23L22 21Z" fill="url(#sp-gold)" stroke="#aa612e" stroke-width="3.3"/>
+      <path d="M11 27 25 24 32 8" fill="none" stroke="#fff" stroke-width="3"/>
+    </g>
+    <g id="sp-pin-base">
+      <path d="M27 33 37 33 34 56 32 63 30 56Z" fill="url(#sp-ice)"/>
+      <path d="M21 14H43V27Q53 30 54 39H10Q11 30 21 27Z" fill="url(#sp-rose)" stroke="#aa4f78"/>
+      <rect x="15" y="4" width="34" height="12" rx="5" fill="url(#sp-rose)" stroke="#aa4f78"/>
+    </g>
+    <g id="sp-pin">
+      <g transform="rotate(39 32 32)"><use xlink:href="#sp-pin-base" x="0" y="0"/><path d="M22 8H33M25 19V27L19 31" fill="none" stroke="#fff7ff" stroke-width="2.6"/><g class="detail"><g transform="translate(43 32) scale(0.68)"><use xlink:href="#sp-shine" x="0" y="0"/></g><circle cx="37" cy="8" r="1.4" fill="#fff" stroke="none"/></g></g>
+    </g>
+    <g id="sp-mini-pin">
+      <g transform="rotate(39 32 32)"><use xlink:href="#sp-pin-base" x="0" y="0"/><path d="M21 9H35" fill="none" stroke="#fff" stroke-width="2.6"/></g>
+    </g>
+    <g id="sp-mini-eye">
+      <use xlink:href="#sp-eye-base" x="0" y="0"/>
+    </g>
+    <g id="sp-mini-hide">
+      <use xlink:href="#sp-eye-base" x="0" y="0"/>
+      <path d="M11 54 53 10" fill="none" stroke="#fff" stroke-width="15"/>
+      <path d="M11 54 53 10" fill="none" stroke="#b8406a" stroke-width="10"/>
+      <path d="M11 54 53 10" fill="none" stroke="#ff9ab1" stroke-width="5.4"/>
+    </g>
+    <g id="sp-drag">
+      <path d="M32 2 45 16H37V27H48V19L62 32 48 45V37H37V48H45L32 62 19 48H27V37H16V45L2 32 16 19V27H27V16H19Z" fill="url(#sp-water)"/>
+      <circle cx="32" cy="32" r="8" fill="url(#sp-ice)"/>
+      <path d="M23 13 32 6M6 32 13 25M40 31H51" fill="none" stroke="#efffff" stroke-width="2.5"/>
+      <g class="detail"><g transform="translate(30 30) scale(0.56)"><use xlink:href="#sp-shine" x="0" y="0"/></g></g>
+    </g>
+    <g id="sp-mini-drag">
+      <path d="M32 2 45 16H37V27H48V19L62 32 48 45V37H37V48H45L32 62 19 48H27V37H16V45L2 32 16 19V27H27V16H19Z" fill="url(#sp-water)"/>
+      <circle cx="32" cy="32" r="7" fill="url(#sp-ice)"/>
+    </g>
+    <g id="sp-rotate">
+      <path d="M7 27A26 26 0 0 1 52 13L60 7 61 30 38 27 45 20A16 16 0 0 0 17 28Z" fill="url(#sp-water)"/>
+      <g transform="rotate(16 32 39)"><rect x="14" y="24" width="35" height="31" rx="5" fill="url(#sp-ice)"/><rect x="19" y="29" width="25" height="21" rx="2" fill="url(#sp-lilac)" stroke="#7387bc"/><path d="M23 43V33H35" fill="none" stroke="#fff" stroke-width="2.5"/></g>
+      <g class="detail"><path d="M12 22A21 21 0 0 1 45 12" fill="none" stroke="#efffff" stroke-width="2.2"/><g transform="translate(44 37) scale(0.84)"><use xlink:href="#sp-shine" x="0" y="0"/></g></g>
+    </g>
+    <g id="sp-mini-rotate">
+      <path d="M7 27A26 26 0 0 1 52 13L60 7 61 30 38 27 45 20A16 16 0 0 0 17 28Z" fill="url(#sp-water)"/>
+      <g transform="rotate(16 32 39)"><rect x="14" y="24" width="36" height="32" rx="4" fill="url(#sp-lilac)"/><path d="M21 43V31H34" fill="none" stroke="#fff" stroke-width="3.5"/></g>
+    </g>
+    <g id="sp-reset">
+      <g transform="translate(0 2)"><path d="M3 23 28 4V15H38Q61 15 61 37Q61 58 38 58H20Q15 58 15 52Q15 46 20 46H38Q49 46 49 37Q49 27 38 27H28V41Z" fill="#498dd2"/></g>
+      <path d="M3 23 28 4V15H38Q61 15 61 37Q61 58 38 58H20Q15 58 15 52Q15 46 20 46H38Q49 46 49 37Q49 27 38 27H28V41Z" fill="url(#sp-water)"/>
+      <path d="M10 22 24 12M30 19H39Q49 19 54 28M20 51H31" fill="none" stroke="#e1ffff" stroke-width="2.8"/>
+      <g class="detail"><g transform="translate(54 42) scale(0.8)"><use xlink:href="#sp-shine" x="0" y="0"/></g><circle cx="36" cy="51" r="1.7" fill="#d2ffff" stroke="none"/></g>
+    </g>
+    <g id="sp-mini-reset">
+      <path d="M3 23 28 4V15H38Q61 15 61 37Q61 58 38 58H20Q15 58 15 52Q15 46 20 46H38Q49 46 49 37Q49 27 38 27H28V41Z" fill="url(#sp-water)"/>
+      <path d="M11 22 24 12M31 19H40Q48 19 53 26" fill="none" stroke="#e1ffff" stroke-width="3"/>
+    </g>
+    <g id="sp-mirror-base">
+      <path d="M3 50 24 11V53H5Q1 53 3 50Z" fill="url(#sp-water)"/>
+      <path d="M61 50 40 11V53H59Q63 53 61 50Z" fill="url(#sp-ice)"/>
+      <path d="M32 5V15M32 22V31M32 38V47M32 54V59" fill="none" stroke="#477aac" stroke-width="4"/>
+    </g>
+    <g id="sp-mirror">
+      <use xlink:href="#sp-mirror-base" x="0" y="0"/>
+      <path d="M10 45 20 26V35" fill="none" stroke="#ddffff" stroke-width="2.6"/>
+      <path d="M54 45 44 26V35" fill="none" stroke="#a0d6f6" stroke-width="2.6"/>
+      <g class="detail"><g transform="translate(44 47) scale(0.62)"><use xlink:href="#sp-shine" x="0" y="0"/></g></g>
+    </g>
+    <g id="sp-mini-mirror">
+      <use xlink:href="#sp-mirror-base" x="0" y="0"/>
+      <path d="M32 5V15M32 22V31M32 38V47M32 54V59" fill="none" stroke="#8bdaff" stroke-width="2.4"/>
+    </g>
+    <g id="sp-globe">
+      <circle cx="26" cy="27" r="23" fill="url(#sp-water)"/>
+      <path d="M3 27H48M26 5C10 11 10 43 26 49C42 43 42 11 26 5Z" fill="none" stroke="#efffff" stroke-width="3.1"/>
+    </g>
+    <g id="sp-language">
+      <use xlink:href="#sp-globe" x="0" y="0"/>
+      <path d="M8 14Q26 20 44 14M8 40Q26 34 44 40" fill="none" stroke="#eeffff" stroke-width="2.2"/>
+      <path d="M30 30H56Q62 30 62 36V49Q62 55 56 55H46L35 62V55H30Q24 55 24 49V36Q24 30 30 30Z" fill="url(#sp-ice)"/>
+      <path d="M32 39H54M32 46H46" fill="none" stroke="#53b9ef" stroke-width="3.4"/>
+      <g class="detail"><g transform="translate(12 17) scale(0.71)"><use xlink:href="#sp-shine" x="0" y="0"/></g></g>
+    </g>
+    <g id="sp-mini-language">
+      <use xlink:href="#sp-globe" x="0" y="0"/>
+      <path d="M29 29H57Q62 29 62 34V53H45L33 62V53H24V34Q24 29 29 29Z" fill="url(#sp-ice)"/>
+      <path d="M32 40H53" fill="none" stroke="#38b1f3" stroke-width="5"/>
+    </g>
+    <g id="sp-display">
+      <use xlink:href="#sp-screen-stand" x="0" y="0"/>
+      <rect x="2" y="6" width="60" height="43" rx="5" fill="url(#sp-ice)"/>
+      <rect x="7" y="11" width="50" height="30" rx="2" fill="url(#sp-sky)"/>
+      <rect x="10" y="14" width="14" height="24" rx="1" fill="#e8ffff" stroke="none"/>
+      <rect x="27" y="14" width="27" height="9" rx="1" fill="#fff" stroke="none"/>
+      <rect x="27" y="26" width="12" height="12" rx="1" fill="#e5faff" stroke="none"/>
+      <rect x="42" y="26" width="12" height="12" rx="1" fill="#d7f8ff" stroke="none"/>
+      <g class="detail"><g transform="translate(52 19) scale(0.66)"><use xlink:href="#sp-shine" x="0" y="0"/></g><circle cx="31" cy="45" r="1.5" fill="#42bfea" stroke="none"/></g>
+    </g>
+    <g id="sp-mini-display">
+      <use xlink:href="#sp-screen-stand" x="0" y="0"/>
+      <rect x="2" y="6" width="60" height="43" rx="5" fill="url(#sp-ice)"/>
+      <rect x="7" y="11" width="50" height="31" rx="1" fill="url(#sp-water)" stroke="none"/>
+      <path d="M22 12V41M23 25H56" fill="none" stroke="#fff" stroke-width="4"/>
+    </g>
+    <g id="sp-power-base">
+      <path d="M14 13A27 27 0 1 0 50 13Q44 8 41 14Q39 18 44 22A16 16 0 1 1 20 22Q25 18 23 14Q20 8 14 13Z" fill="url(#sp-water)"/>
+      <rect x="26" y="2" width="12" height="33" rx="6" fill="url(#sp-mint)"/>
+    </g>
+    <g id="sp-power">
+      <use xlink:href="#sp-power-base" x="0" y="0"/>
+      <path d="M16 17A22 22 0 0 0 19 52M30 8V23" fill="none" stroke="#e1ffff" stroke-width="2.5"/>
+      <g class="detail"><g transform="translate(51 43) scale(0.73)"><use xlink:href="#sp-shine" x="0" y="0"/></g></g>
+    </g>
+    <g id="sp-mini-power">
+      <use xlink:href="#sp-power-base" x="0" y="0"/>
+    </g>
+    <g id="sp-shield-base">
+      <path d="M32 2Q43 10 58 10V27Q58 50 32 62Q6 50 6 27V10Q21 10 32 2Z" fill="url(#sp-ice)"/>
+      <path d="M32 9Q40 15 52 16V27Q52 45 32 55Q12 45 12 27V16Q24 15 32 9Z" fill="url(#sp-water)" stroke="#60a9dc"/>
+      <path d="M21 31 29 39 44 23" fill="none" stroke="#fff" stroke-width="6.2"/>
+    </g>
+    <g id="sp-shield">
+      <use xlink:href="#sp-shield-base" x="0" y="0"/>
+      <g class="detail"><g transform="translate(48 35) scale(0.73)"><use xlink:href="#sp-shine" x="0" y="0"/></g><path d="M15 26V19L25 17" fill="none" stroke="#d7fcff" stroke-width="2"/></g>
+    </g>
+    <g id="sp-mini-shield">
+      <path d="M32 2Q43 10 58 10V27Q58 50 32 62Q6 50 6 27V10Q21 10 32 2Z" fill="url(#sp-water)"/>
+      <path d="M18 31 28 41 46 22" fill="none" stroke="#fff" stroke-width="7"/>
+    </g>
+    <g id="sp-network">
+      <path d="M2 20Q32 -6 62 20L55 28Q32 9 9 28Z" fill="url(#sp-water)"/><path d="M14 34Q32 17 50 34L43 42Q32 31 21 42Z" fill="url(#sp-sky)"/><circle cx="32" cy="51" r="7" fill="url(#sp-mint)"/>
+      <path d="M8 20Q28 4 46 14M20 34Q31 25 40 31" fill="none" stroke="#e3ffff" stroke-width="2.4"/>
+      <g class="detail"><g transform="translate(49 20) scale(0.61)"><use xlink:href="#sp-shine" x="0" y="0"/></g><circle cx="30" cy="49" r="2" fill="#fff" stroke="none"/></g>
+    </g>
+    <g id="sp-mini-network">
+      <path d="M2 20Q32 -6 62 20L55 28Q32 9 9 28Z" fill="url(#sp-water)"/><path d="M14 34Q32 17 50 34L43 42Q32 31 21 42Z" fill="url(#sp-sky)"/><circle cx="32" cy="51" r="7" fill="url(#sp-mint)"/>
+    </g>
+    <g id="sp-clock">
+      <circle cx="32" cy="33" r="29" fill="url(#sp-disc)"/>
+      <circle cx="32" cy="31" r="29" fill="url(#sp-water)"/>
+      <circle cx="32" cy="31" r="23" fill="url(#sp-ice)"/>
+      <path d="M15 31H17M47 31H49M32 14V16M32 46V48" fill="none" stroke="#68b1dc" stroke-width="3"/>
+      <path d="M32 19V32L43 38" fill="none" stroke="#295986" stroke-width="4.6"/>
+      <circle cx="32" cy="32" r="4" fill="url(#sp-gold)"/>
+      <g class="detail"><g transform="translate(48 15) scale(0.7)"><use xlink:href="#sp-shine" x="0" y="0"/></g><path d="M9 25Q11 13 23 8" fill="none" stroke="#eeffff" stroke-width="2"/></g>
+    </g>
+    <g id="sp-mini-clock">
+      <circle cx="32" cy="32" r="29" fill="url(#sp-water)"/>
+      <circle cx="32" cy="32" r="22" fill="url(#sp-ice)"/>
+      <path d="M32 17V32L44 39" fill="none" stroke="#295986" stroke-width="5.8"/>
+    </g>
+    <g id="sp-more">
+      <circle cx="11" cy="33" r="8.8" fill="url(#sp-sky)"/><circle cx="8" cy="30" r="2.6" fill="#fff" stroke="none"/>
+      <circle cx="32" cy="33" r="8.8" fill="url(#sp-water)"/><circle cx="29" cy="30" r="2.6" fill="#fff" stroke="none"/>
+      <circle cx="53" cy="33" r="8.8" fill="url(#sp-lilac)"/><circle cx="50" cy="30" r="2.6" fill="#fff" stroke="none"/>
+    </g>
+    <g id="sp-mini-more">
+      <circle cx="11" cy="32" r="8" fill="url(#sp-sky)"/>
+      <circle cx="32" cy="32" r="8" fill="url(#sp-water)"/>
+      <circle cx="53" cy="32" r="8" fill="url(#sp-lilac)"/>
+    </g>
+    <g id="sp-save-base">
+      <path d="M6 9Q6 4 11 4H46L58 16V55Q58 60 52 60H11Q6 60 6 55Z" fill="url(#sp-water)"/>
+      <rect x="15" y="4" width="30" height="18" rx="2" fill="url(#sp-ice)"/>
+      <rect x="33" y="7" width="7" height="12" rx="1" fill="#4377a8" stroke="none"/>
+      <rect x="14" y="30" width="36" height="30" rx="3" fill="url(#sp-ice)"/>
+    </g>
+    <g id="sp-save">
+      <use xlink:href="#sp-save-base" x="0" y="0"/>
+      <path d="M20 38H44M20 45H44M20 52H34" fill="none" stroke="#79bee8" stroke-width="2.7"/>
+      <g class="detail"><g transform="translate(49 24) scale(0.73)"><use xlink:href="#sp-shine" x="0" y="0"/></g><path d="M10 10V28" fill="none" stroke="#d1ffff" stroke-width="2.3"/></g>
+    </g>
+    <g id="sp-mini-save">
+      <use xlink:href="#sp-save-base" x="0" y="0"/>
+      <path d="M21 40H43M21 49H34" fill="none" stroke="#6eb7e1" stroke-width="3.3"/>
+    </g>
+    <g id="sp-lock">
+      <path d="M14 31V21A18 18 0 0 1 50 21V31H41V21A9 9 0 1 0 23 21V31Z" fill="url(#sp-ice)"/><rect x="7" y="25" width="50" height="35" rx="7" fill="url(#sp-gold)" stroke="#af733e"/><path d="M29 45A6 6 0 1 1 35 45L37 53H27Z" fill="#76482d" stroke="none"/>
+      <path d="M13 39V34Q13 30 17 30H36" fill="none" stroke="#fffbd6" stroke-width="2.6"/>
+      <g class="detail"><g transform="translate(48 40) scale(0.78)"><use xlink:href="#sp-shine" x="0" y="0"/></g><path d="M18 22Q18 10 29 7" fill="none" stroke="#bde5ff" stroke-width="2.3"/></g>
+    </g>
+    <g id="sp-mini-lock">
+      <path d="M14 31V21A18 18 0 0 1 50 21V31H41V21A9 9 0 1 0 23 21V31Z" fill="url(#sp-ice)"/><rect x="7" y="25" width="50" height="35" rx="7" fill="url(#sp-gold)" stroke="#af733e"/><path d="M29 45A6 6 0 1 1 35 45L37 53H27Z" fill="#76482d" stroke="none"/>
+    </g>
+    <g id="sp-musicnote">
+      <path d="M17 39V14Q17 10 21 9L54 3Q58 2 58 7V44Q58 55 45 55Q34 55 36 46Q38 37 50 38V19L25 24V50Q25 61 12 61Q2 61 3 52Q4 43 17 43Z" fill="url(#sp-water)"/>
+      <path d="M21 38V13L51 7" fill="none" stroke="#e1ffff" stroke-width="2.6"/>
+      <path d="M8 52Q11 47 16 48M41 46Q43 42 48 43" fill="none" stroke="#e9ffff" stroke-width="2.2"/>
+      <g class="detail"><g transform="translate(47 13) scale(0.66)"><use xlink:href="#sp-shine" x="0" y="0"/></g><g transform="translate(22 47) scale(0.5)"><use xlink:href="#sp-shine" x="0" y="0"/></g></g>
+    </g>
+    <g id="sp-mini-musicnote">
+      <path d="M17 39V14Q17 10 21 9L54 3Q58 2 58 7V44Q58 55 45 55Q34 55 36 46Q38 37 50 38V19L25 24V50Q25 61 12 61Q2 61 3 52Q4 43 17 43Z" fill="url(#sp-water)"/>
+      <path d="M21 16 51 10" fill="none" stroke="#d7ffff" stroke-width="3"/>
+    </g>
+    <g id="sp-mini-next">
+      <path d="M5 10Q5 5 10 8L41 28Q47 32 41 36L10 56Q5 59 5 54Z" fill="url(#sp-water)"/>
+      <rect x="47" y="7" width="12" height="50" rx="3" fill="url(#sp-sky)"/>
+    </g>
+    <g id="sp-mini-previous">
+      <g transform="translate(64 0) scale(-1 1)"><use xlink:href="#sp-mini-next" x="0" y="0"/></g>
+    </g>
+    <g id="sp-mini-back">
+      <path d="M32 11Q32 5 26 9L5 27Q0 32 5 36L26 54Q32 59 32 53V42H57Q61 42 61 38V25Q61 21 57 21H32Z" fill="url(#sp-water)"/>
+      <path d="M55 25H27V14L16 23" fill="none" stroke="#d4fbff" stroke-width="3"/>
+    </g>
+    <g id="sp-left">
+      <g transform="translate(0 2)"><path d="M34 6H51Q54 6 52 9L31 31 52 53Q54 56 51 56H34L10 33Q8 31 10 29Z" fill="#174a83" stroke="#174a83" stroke-width="6"/></g>
+      <path d="M34 6H51Q54 6 52 9L31 31 52 53Q54 56 51 56H34L10 33Q8 31 10 29Z" fill="#fff" stroke="#1e5182" stroke-width="6.8"/>
+      <path d="M34 6H51Q54 6 52 9L31 31 52 53Q54 56 51 56H34L10 33Q8 31 10 29Z" fill="#fff" stroke="#38bcff" stroke-width="3.4"/>
+    </g>
+    <g id="sp-right">
+      <g transform="translate(64 0) scale(-1 1)"><use xlink:href="#sp-left" x="0" y="0"/></g>
+    </g>
+    <g id="sp-mini-left">
+      <g transform="translate(0 2)"><path d="M32 7H52Q55 7 53 10L33 31 53 52Q55 55 52 55H32L9 33Q7 31 9 29Z" fill="#174a83" stroke="#174a83" stroke-width="8"/></g>
+      <path d="M32 7H52Q55 7 53 10L33 31 53 52Q55 55 52 55H32L9 33Q7 31 9 29Z" fill="#fff" stroke="#1e5182" stroke-width="8.5"/>
+      <path d="M32 7H52Q55 7 53 10L33 31 53 52Q55 55 52 55H32L9 33Q7 31 9 29Z" fill="#fff" stroke="#38bcff" stroke-width="4.2"/>
+    </g>
+    <g id="sp-mini-right">
+      <g transform="translate(64 0) scale(-1 1)"><use xlink:href="#sp-mini-left" x="0" y="0"/></g>
+    </g>
+  </defs>
+  <g id="standard" fill="url(#sp-ice)" stroke="#3974a1" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.55">
+    <use xlink:href="#sp-tap" x="3" y="3"/>
+    <use xlink:href="#sp-picture" x="73" y="3"/>
+    <use xlink:href="#sp-subtitle" x="143" y="3"/>
+    <use xlink:href="#sp-voice" x="213" y="3"/>
+    <use xlink:href="#sp-album" x="283" y="3"/>
+    <use xlink:href="#sp-camera" x="353" y="3"/>
+    <use xlink:href="#sp-library" x="423" y="3"/>
+    <use xlink:href="#sp-play" x="493" y="3"/>
+    <use xlink:href="#sp-pause" x="563" y="3"/>
+    <use xlink:href="#sp-replay" x="3" y="73"/>
+    <use xlink:href="#sp-wallpaper" x="73" y="73"/>
+    <use xlink:href="#sp-sound" x="143" y="73"/>
+    <use xlink:href="#sp-mute" x="213" y="73"/>
+    <use xlink:href="#sp-settings" x="283" y="73"/>
+    <use xlink:href="#sp-maximize" x="353" y="73"/>
+    <use xlink:href="#sp-restore" x="423" y="73"/>
+    <use xlink:href="#sp-hide" x="493" y="73"/>
+    <use xlink:href="#sp-heart" x="563" y="73"/>
+    <use xlink:href="#sp-heartoff" x="3" y="143"/>
+    <use xlink:href="#sp-previous" x="73" y="143"/>
+    <use xlink:href="#sp-next" x="143" y="143"/>
+    <use xlink:href="#sp-close" x="213" y="143"/>
+    <use xlink:href="#sp-back" x="283" y="143"/>
+    <use xlink:href="#sp-search" x="353" y="143"/>
+    <use xlink:href="#sp-filter" x="423" y="143"/>
+    <use xlink:href="#sp-random" x="493" y="143"/>
+    <use xlink:href="#sp-clear" x="563" y="143"/>
+    <use xlink:href="#sp-check" x="3" y="213"/>
+    <use xlink:href="#sp-warning" x="73" y="213"/>
+    <use xlink:href="#sp-info" x="143" y="213"/>
+    <use xlink:href="#sp-folder" x="213" y="213"/>
+    <use xlink:href="#sp-refresh" x="283" y="213"/>
+    <use xlink:href="#sp-download" x="353" y="213"/>
+    <use xlink:href="#sp-home" x="423" y="213"/>
+    <use xlink:href="#sp-story" x="493" y="213"/>
+    <use xlink:href="#sp-star" x="563" y="213"/>
+    <use xlink:href="#sp-pin" x="3" y="283"/>
+    <use xlink:href="#sp-eye" x="73" y="283"/>
+    <use xlink:href="#sp-drag" x="143" y="283"/>
+    <use xlink:href="#sp-rotate" x="213" y="283"/>
+    <use xlink:href="#sp-reset" x="283" y="283"/>
+    <use xlink:href="#sp-mirror" x="353" y="283"/>
+    <use xlink:href="#sp-language" x="423" y="283"/>
+    <use xlink:href="#sp-display" x="493" y="283"/>
+    <use xlink:href="#sp-power" x="563" y="283"/>
+    <use xlink:href="#sp-shield" x="3" y="353"/>
+    <use xlink:href="#sp-network" x="73" y="353"/>
+    <use xlink:href="#sp-clock" x="143" y="353"/>
+    <use xlink:href="#sp-more" x="213" y="353"/>
+    <use xlink:href="#sp-save" x="283" y="353"/>
+    <use xlink:href="#sp-lock" x="353" y="353"/>
+    <use xlink:href="#sp-musicnote" x="423" y="353"/>
+    <use xlink:href="#sp-left" x="493" y="353"/>
+    <use xlink:href="#sp-right" x="563" y="353"/>
+  </g>
+  <g id="compact" transform="translate(0 420) scale(.5)" fill="url(#sp-ice)" stroke="#326d99" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.1">
+    <use xlink:href="#sp-mini-tap" x="3" y="3"/>
+    <use xlink:href="#sp-mini-picture" x="73" y="3"/>
+    <use xlink:href="#sp-mini-subtitle" x="143" y="3"/>
+    <use xlink:href="#sp-mini-voice" x="213" y="3"/>
+    <use xlink:href="#sp-mini-album" x="283" y="3"/>
+    <use xlink:href="#sp-mini-camera" x="353" y="3"/>
+    <use xlink:href="#sp-mini-library" x="423" y="3"/>
+    <use xlink:href="#sp-mini-play" x="493" y="3"/>
+    <use xlink:href="#sp-mini-pause" x="563" y="3"/>
+    <use xlink:href="#sp-mini-replay" x="633" y="3"/>
+    <use xlink:href="#sp-mini-wallpaper" x="703" y="3"/>
+    <use xlink:href="#sp-mini-sound" x="773" y="3"/>
+    <use xlink:href="#sp-mini-mute" x="843" y="3"/>
+    <use xlink:href="#sp-mini-settings" x="913" y="3"/>
+    <use xlink:href="#sp-mini-maximize" x="983" y="3"/>
+    <use xlink:href="#sp-mini-restore" x="1053" y="3"/>
+    <use xlink:href="#sp-mini-hide" x="1123" y="3"/>
+    <use xlink:href="#sp-mini-heart" x="1193" y="3"/>
+    <use xlink:href="#sp-mini-heartoff" x="3" y="73"/>
+    <use xlink:href="#sp-mini-previous" x="73" y="73"/>
+    <use xlink:href="#sp-mini-next" x="143" y="73"/>
+    <use xlink:href="#sp-mini-close" x="213" y="73"/>
+    <use xlink:href="#sp-mini-back" x="283" y="73"/>
+    <use xlink:href="#sp-mini-search" x="353" y="73"/>
+    <use xlink:href="#sp-mini-filter" x="423" y="73"/>
+    <use xlink:href="#sp-mini-random" x="493" y="73"/>
+    <use xlink:href="#sp-mini-clear" x="563" y="73"/>
+    <use xlink:href="#sp-mini-check" x="633" y="73"/>
+    <use xlink:href="#sp-mini-warning" x="703" y="73"/>
+    <use xlink:href="#sp-mini-info" x="773" y="73"/>
+    <use xlink:href="#sp-mini-folder" x="843" y="73"/>
+    <use xlink:href="#sp-mini-refresh" x="913" y="73"/>
+    <use xlink:href="#sp-mini-download" x="983" y="73"/>
+    <use xlink:href="#sp-mini-home" x="1053" y="73"/>
+    <use xlink:href="#sp-mini-story" x="1123" y="73"/>
+    <use xlink:href="#sp-mini-star" x="1193" y="73"/>
+    <use xlink:href="#sp-mini-pin" x="3" y="143"/>
+    <use xlink:href="#sp-mini-eye" x="73" y="143"/>
+    <use xlink:href="#sp-mini-drag" x="143" y="143"/>
+    <use xlink:href="#sp-mini-rotate" x="213" y="143"/>
+    <use xlink:href="#sp-mini-reset" x="283" y="143"/>
+    <use xlink:href="#sp-mini-mirror" x="353" y="143"/>
+    <use xlink:href="#sp-mini-language" x="423" y="143"/>
+    <use xlink:href="#sp-mini-display" x="493" y="143"/>
+    <use xlink:href="#sp-mini-power" x="563" y="143"/>
+    <use xlink:href="#sp-mini-shield" x="633" y="143"/>
+    <use xlink:href="#sp-mini-network" x="703" y="143"/>
+    <use xlink:href="#sp-mini-clock" x="773" y="143"/>
+    <use xlink:href="#sp-mini-more" x="843" y="143"/>
+    <use xlink:href="#sp-mini-save" x="913" y="143"/>
+    <use xlink:href="#sp-mini-lock" x="983" y="143"/>
+    <use xlink:href="#sp-mini-musicnote" x="1053" y="143"/>
+    <use xlink:href="#sp-mini-left" x="1123" y="143"/>
+    <use xlink:href="#sp-mini-right" x="1193" y="143"/>
+  </g>
+</svg>

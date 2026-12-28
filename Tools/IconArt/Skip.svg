@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="384" height="384" viewBox="0 0 384 384">
+  <defs>
+    <linearGradient id="face" x2=".42" y2="1">
+      <stop stop-color="#98faff"/><stop offset=".31" stop-color="#48ddff"/>
+      <stop offset=".76" stop-color="#24aefb"/><stop offset="1" stop-color="#548cf9"/>
+    </linearGradient>
+    <linearGradient id="edge" x2=".1" y2="1">
+      <stop stop-color="#ffffff"/><stop offset=".45" stop-color="#a5f7ff"/>
+      <stop offset="1" stop-color="#65cffd"/>
+    </linearGradient>
+    <linearGradient id="depth" x2=".8" y2="1">
+      <stop stop-color="#227ec7"/><stop offset=".72" stop-color="#357cdc"/><stop offset="1" stop-color="#556fe6"/>
+    </linearGradient>
+    <linearGradient id="strip" x2=".08" y2="1">
+      <stop stop-color="#3f91d0"/><stop offset=".38" stop-color="#2572af"/>
+      <stop offset="1" stop-color="#1a508e"/>
+    </linearGradient>
+    <linearGradient id="porcelain" x2=".1" y2="1">
+      <stop stop-color="#fff"/><stop offset=".55" stop-color="#f7feff"/><stop offset="1" stop-color="#bfeeff"/>
+    </linearGradient>
+    <linearGradient id="gold" x2=".2" y2="1">
+      <stop stop-color="#fffac3"/><stop offset=".38" stop-color="#ffec53"/><stop offset="1" stop-color="#ffb832"/>
+    </linearGradient>
+    <linearGradient id="sparkle" x2=".6" y2="1">
+      <stop stop-color="#fff"/><stop offset=".58" stop-color="#e1ffff"/><stop offset="1" stop-color="#56c9ff"/>
+    </linearGradient>
+    <g id="shine">
+      <path d="M0-28Q4-4 23 0Q4 4 0 28Q-4 4-23 0Q-4-4 0-28Z" fill="url(#sparkle)"
+            stroke="#288dd7" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M0-20Q3-2 15 0Q3 2 0 20Q-3 2-15 0Q-3-2 0-20Z" fill="white"/>
+    </g>
+    <path id="triangle" d="M0 8Q0-3 10 2L60 33Q70 40 60 47L10 78Q0 83 0 72Z"/>
+    <g id="forward" stroke-linejoin="round">
+      <use xlink:href="#triangle" y="6" fill="#2581cf" stroke="#257abd" stroke-width="4.5"/>
+      <use xlink:href="#triangle" fill="#fff" stroke="#2977b7" stroke-width="4.5"/>
+      <path d="M4 58 6 73 56 43Q23 64 4 58" fill="#e4f9ff" stroke="none"/>
+    </g>
+    <g id="take" stroke-width="5.5" stroke="#215788" stroke-linejoin="round">
+      <rect width="260" height="44" rx="9" fill="url(#strip)"/>
+      <path d="M17 3H51L27 41H6Q3 40 3 35V25Z
+               M86 3H121L97 41H62Z M156 3H191L167 41H132Z M226 3H250Q257 3 257 10L237 41H202Z"
+            fill="url(#porcelain)" stroke="none"/>
+      <path d="M9 5H249" stroke="#c9f5ff" stroke-width="3" stroke-linecap="round"/>
+      <path d="M7 39H253" stroke="#123d75" opacity=".22" stroke-width="4"/>
+    </g>
+  </defs>
+
+  <!-- Floating highlights and short motion strokes. -->
+  <g stroke-linecap="round" fill="none">
+    <path d="M30 187H77M17 208H59" stroke="#269fe9" stroke-width="9"/>
+    <path d="M34 185H73M20 206H57" stroke="#89f2ff" stroke-width="3"/>
+    <path d="M40 229H71" stroke="#5ad1fb" stroke-width="7"/>
+    <path d="M42 83 57 96M77 57 82 75" stroke="#52c8ff" stroke-width="8"/>
+  </g>
+  <circle cx="19" cy="187" r="4" fill="#68cefc"/>
+  <circle cx="107" cy="49" r="5" fill="#68cefc"/>
+  <use xlink:href="#shine" transform="translate(332 78) scale(1.06)"/>
+  <use xlink:href="#shine" transform="translate(356 43) scale(.43)"/>
+
+  <g transform="rotate(-7 193 200)" stroke="#20588b" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Body has a short bevel. The right corner is chamfered. -->
+    <path d="M64 156H324V296L292 330H81Q64 330 64 313Z"
+          fill="url(#depth)" stroke-width="6"/>
+    <path d="M64 156H324V286L292 320H81Q64 320 64 303Z"
+          fill="url(#face)" stroke-width="5.5"/>
+    <path d="M71 169H317V282L289 313H83Q71 313 71 301Z"
+          fill="none" stroke="url(#edge)" stroke-width="3.8"/>
+    <g stroke="none">
+      <path d="M74 173H180L97 310H84Q74 310 74 300Z" fill="#fff" opacity=".15"/>
+      <path d="M197 173H212L129 310H114Z" fill="#fff" opacity=".13"/>
+      <path d="M278 173H315V193L245 310H198Z" fill="#ebffff" opacity=".13"/>
+      <path d="M74 172H315V184H74Z" fill="#2887cb" opacity=".49"/>
+      <path d="M81 190V258" fill="none" stroke="white" stroke-width="4" opacity=".85"/>
+      <path d="M81 270V275" fill="none" stroke="white" stroke-width="4" opacity=".8"/>
+      <path d="M303 196V239" fill="none" stroke="#bafaff" stroke-width="4"/>
+      <path d="M96 300H117" fill="none" stroke="#90eaff" stroke-width="4"/>
+      <circle cx="126" cy="300" r="2.6" fill="#90eaff"/>
+      <path d="M276 217Q278 208 285 207Q278 206 276 197Q274 206 267 207Q274 208 276 217" fill="white"/>
+    </g>
+    <path d="M323 260V286L292 320H265Z" fill="url(#gold)" stroke-width="4"/>
+    <path d="M284 308 313 278" fill="none" stroke="#fff7ac" stroke-width="4"/>
+    <use xlink:href="#forward" x="124" y="202"/>
+    <use xlink:href="#forward" x="201" y="202"/>
+
+    <!-- The two slats pivot at the left rivet. -->
+    <g transform="translate(388 0) scale(-1 1)">
+      <use xlink:href="#take" x="64" y="131"/>
+    </g>
+    <g transform="rotate(-13 85 144)">
+      <rect x="64" y="94" width="260" height="45" rx="9" fill="#1f5895" stroke-width="6"/>
+      <use xlink:href="#take" x="64" y="89"/>
+      <path d="M315 99V108" stroke="#ffffff" stroke-width="3"/>
+    </g>
+    <path d="M65 165V119Q65 105 77 103L88 101Q98 100 105 112L129 160Q136 175 119 175H76Q65 175 65 165Z"
+          fill="url(#face)" stroke-width="5"/>
+    <path d="M72 148V119Q72 112 82 111L93 109" fill="none" stroke="#deffff" stroke-width="4"/>
+    <circle cx="87" cy="127" r="11.5" fill="url(#porcelain)" stroke-width="4"/>
+    <circle cx="84" cy="124" r="3.5" fill="white" stroke="none"/>
+    <circle cx="83" cy="159" r="5" fill="#245e98" stroke="none"/>
+    <circle cx="108" cy="159" r="5" fill="#245e98" stroke="none"/>
+  </g>
+
+  <use xlink:href="#shine" transform="translate(59 306) scale(.87)"/>
+  <use xlink:href="#shine" transform="translate(31 281) scale(.42)"/>
+  <circle cx="48" cy="337" r="4" fill="#50c6ff"/>
+</svg>

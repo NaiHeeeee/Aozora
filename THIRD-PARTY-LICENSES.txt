@@ -1,0 +1,89 @@
+晴窗 Aozora · 第三方许可和版权声明
+
+自有主程序及自有工具源代码采用 Mozilla Public License 2.0（MPL-2.0），全文见根目录 LICENSE。
+晴窗 1.0.0 同版源码 Aozora-source.zip 与 Windows ZIP 见 https://github.com/NaiHeeeee/Aozora/releases/tag/v1.0.0
+源码仓库 https://github.com/NaiHeeeee/Aozora
+以下第三方组件各自保留原许可。Windows Mono 通知见 Resources/Notices/WindowsMono/NOTICE.txt。
+
+Unity
+
+Aozora was made with Unity®. Unity is a trademark or registered trademark of Unity Technologies.
+Copyright © 2005-2026 Unity Technologies. All rights reserved.
+Unity Runtime、引擎模块和 Unity 包按各自条款使用和分发。
+https://unity.com/legal/terms-of-service
+https://unity.com/legal/editor-terms-of-service/software
+https://unity.com/legal/licenses/unity-companion-license
+随附组件的许可及第三方声明位于源码的 Notices 或 Windows 包的 Resources/Notices。
+
+spine-unity 与 Spine Runtimes
+
+基础版不包含 Spine Runtimes。仅场景播放版集成 spine-csharp、spine-unity 及 Spine Timeline。
+这些运行时和受其约束的衍生作品适用专有的 Spine Runtimes License Agreement。
+二次开发者集成、修改或继续开发含 Spine Runtimes 的产品时须自备有效的 Spine Editor 许可证。
+https://esotericsoftware.com/spine-editor-license
+https://esotericsoftware.com/spine-runtimes-license
+
+以下英文文本分别保留所固定提交的原始声明及核对时官方公布的协议。
+具体适用版本依 Esoteric Software 的授权确定。请勿将两份文本理解为可任选的双重许可。
+
+[1] 固定依赖所附原件
+https://github.com/EsotericSoftware/spine-runtimes/blob/8a25057510d7bd8dd1ebf30eb8119471dbc3ad22/LICENSE
+
+Spine Runtimes License Agreement
+Last updated July 28, 2023. Replaces all prior versions.
+
+Copyright (c) 2013-2023, Esoteric Software LLC
+
+Integration of the Spine Runtimes into software or otherwise creating
+derivative works of the Spine Runtimes is permitted under the terms and
+conditions of Section 2 of the Spine Editor License Agreement:
+http://esotericsoftware.com/spine-editor-license
+
+Otherwise, it is permitted to integrate the Spine Runtimes into software or
+otherwise create derivative works of the Spine Runtimes (collectively,
+"Products"), provided that each user of the Products must obtain their own
+Spine Editor license and redistribution of the Products in any form must
+include this license and copyright notice.
+
+THE SPINE RUNTIMES ARE PROVIDED BY ESOTERIC SOFTWARE LLC "AS IS" AND ANY
+EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
+WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL ESOTERIC SOFTWARE LLC BE LIABLE FOR ANY
+DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+(INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES,
+BUSINESS INTERRUPTION, OR LOSS OF USE, DATA, OR PROFITS) HOWEVER CAUSED AND
+ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THE
+SPINE RUNTIMES, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+[2] Esoteric Software 公布的协议，2026-11-14
+https://esotericsoftware.com/spine-runtimes-license
+
+Spine Runtimes License Agreement
+Last updated November 14, 2026. Replaces all prior versions.
+
+Copyright (c) 2013-2026, Esoteric Software LLC
+
+You may integrate the Spine Runtimes into software or otherwise create
+derivative works of the Spine Runtimes (collectively, "Products"), provided
+that:
+  (a) each user of the Products obtains their own Spine Editor license, unless
+  you have licensed the Spine Editor and comply with Section 2 of the Spine
+  Editor License Agreement (https://esotericsoftware.com/spine-editor-license);
+  (b) Products made available to others do not substitute for the Spine Editor
+  in creating or editing skeletons or animations for the Spine Runtimes; and
+  (c) redistribution of the Products in any form includes this license and
+  copyright notice.
+A user is any person or entity that uses a Product other than to integrate
+or evaluate the Spine Runtimes.
+
+THE SPINE RUNTIMES ARE PROVIDED BY ESOTERIC SOFTWARE LLC "AS IS" AND ANY
+EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
+WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL ESOTERIC SOFTWARE LLC BE LIABLE FOR ANY
+DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+(INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES,
+BUSINESS INTERRUPTION, OR LOSS OF USE, DATA, OR PROFITS) HOWEVER CAUSED AND
+ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THE
+SPINE RUNTIMES, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.

@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net9.0</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../Assets/Core/*.cs" Link="%(Filename)%(Extension)" />
+    <Compile Include="../Tools/LibraryTool/DialogExport.cs" Link="DialogExport.cs" />
+    <Compile Include="../Tools/LibraryTool/SourceInventory.cs" Link="SourceInventory.cs" />
+    <Compile Include="../Tools/LibraryTool/Store.cs" Link="Store.cs" />
+    <Compile Include="../Tools/LibraryTool/AudioCheck.cs" Link="AudioCheck.cs" />
+    <Compile Include="../Tools/LibraryTool/DraftChecks.cs" Link="DraftChecks.cs" />
+    <Compile Include="../Tools/LibraryTool/Maintenance.cs" Link="Maintenance.cs" />
+    <Reference Include="Newtonsoft.Json" HintPath="$(MSBuildSDKsPath)/../Newtonsoft.Json.dll" />
+  </ItemGroup>
+</Project>

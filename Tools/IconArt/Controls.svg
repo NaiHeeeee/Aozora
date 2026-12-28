@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1008" height="672" viewBox="0 0 216 144"
+     stroke="#007cb4" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" fill="none">
+  <!-- Each 24 by 24 cell maps to UiIcon. Only alpha is packed. Mute also draws Close at runtime. -->
+  <g id="Tap" transform="translate(0 0)"><path d="M10 12V5a2 2 0 0 1 4 0v6-1a1.8 1.8 0 0 1 3 0l.2 1a1.8 1.8 0 0 1 3 .5v5L18 21H9l-5-6c-1.5-2 .6-4 2.6-2.6L10 15V9M6 9A6 6 0 0 1 8 2"/></g>
+  <g id="Picture" transform="translate(24 0)"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M3 17l5-5 4 4 4-5 5 5"/><circle cx="9" cy="9" r="1.5" fill="#007cb4" stroke="none"/></g>
+  <g id="Subtitle" transform="translate(48 0)"><path d="M4 4h16q2 0 2 2v10q0 2-2 2h-9l-5 4v-4H4q-2 0-2-2V6q0-2 2-2ZM6.7 9h10.6M6.7 13h6.6"/></g>
+  <g id="Voice" transform="translate(72 0)"><rect x="8" y="2" width="8" height="13" rx="4"/><path d="M5 11a7 7 0 0 0 14 0m-7 7v4m-4 0h8"/></g>
+  <g id="Album" transform="translate(96 0)"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="2.6"/><path d="M6 12a6 6 0 0 1 6-6"/></g>
+  <g id="Camera" transform="translate(120 0)"><path d="M2 9a2 2 0 0 1 2-2h3l2-3h6l2 3h3a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2Z"/><circle cx="12" cy="13" r="4"/></g>
+  <g id="Library" transform="translate(144 0)"><path d="M3 6h7l2 2h9v11q0 2-2 2H5q-2 0-2-2Zm4-3h11q2 0 2 2M8 13h8"/></g>
+  <g id="Play" transform="translate(168 0)"><path d="M6 4Q6 2.8 7.4 3.5l13 7.6q1 .9 0 1.8l-13 7.6Q6 21.2 6 20Z" fill="#007cb4" stroke-width="1.4"/></g>
+  <g id="Pause" transform="translate(192 0)"><rect x="5" y="4" width="5" height="16" rx="1.7" fill="#007cb4" stroke="none"/><rect x="14" y="4" width="5" height="16" rx="1.7" fill="#007cb4" stroke="none"/></g>
+  <g id="Replay" transform="translate(0 24)"><path d="M4 4v6h6M4 10a8.3 8.3 0 1 1 .8 6.2"/><path d="m11 9 5 3-5 3Z" fill="#007cb4" stroke-width="1.2"/></g>
+  <g id="Wallpaper" transform="translate(24 24)"><rect x="2" y="3.5" width="20" height="14.5" rx="2.4"/><path d="M8 21h8m-4-3v3M3 15l5-5 4 4 3-3 6 5"/><circle cx="15.5" cy="7.8" r="1" fill="#007cb4" stroke="none"/></g>
+  <g id="Sound" transform="translate(48 24)"><path d="M2 9h5l5-4v14l-5-4H2zM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></g>
+  <g id="Mute" transform="translate(72 24)"><path d="M3 9h4l5-4v14l-5-4H3z" fill="#007cb4" fill-opacity=".13"/></g>
+  <g id="Settings" transform="translate(96 24)"><path d="M9.6 2h4.8l.6 2.8 2 .9 2.6-1.1 2.2 4-2.1 2v2.8l2.1 2-2.2 4-2.6-1.1-2 .9-.6 2.8H9.6L9 19.2l-2-.9-2.6 1.1-2.2-4 2.1-2v-2.8l-2.1-2 2.2-4L7 5.7l2-.9Z"/><circle cx="12" cy="12" r="3.5"/></g>
+  <g id="Maximize" transform="translate(120 24)"><rect x="2.5" y="3.5" width="19" height="17" rx="2.5"/><path d="M3 8.2h18"/></g>
+  <g id="Restore" transform="translate(144 24)"><rect x="3" y="7" width="14" height="14" rx="2.5"/><path d="M7 7V5q0-2 2-2h10q2 0 2 2v10q0 2-2 2h-2"/></g>
+  <g id="Hide" transform="translate(168 24)"><path d="M3 3l18 18M9.4 5.3c.8-.2 1.7-.3 2.6-.3 6 0 10 7 10 7s-1 1.9-3.3 4M6.2 7C3.3 9.2 2 12 2 12s4 7 10 7c1.4 0 2.7-.3 3.8-.9M10 10a3 3 0 0 0 4 4"/></g>
+  <g id="Heart" transform="translate(192 24)"><path fill="#007cb4" stroke="#007cb4" d="M20.3 5.1a5.7 5.7 0 0 0-8.3.7 5.7 5.7 0 0 0-8.3-.7C-1.9 10.7 7 17.7 12 21c5-3.3 13.9-10.3 8.3-15.9Z"/></g>
+  <g id="HeartOff" transform="translate(0 48)"><path d="M20.3 5.1a5.7 5.7 0 0 0-8.3.7 5.7 5.7 0 0 0-8.3-.7C-1.9 10.7 7 17.7 12 21c5-3.3 13.9-10.3 8.3-15.9Z"/></g>
+  <g id="Previous" transform="translate(24 48)"><path d="M18 4 7 12l11 8Z" fill="#007cb4" stroke-width="1.4"/><path d="M5 4v16"/></g>
+  <g id="Next" transform="translate(48 48)"><path d="M6 4l11 8-11 8Z" fill="#007cb4" stroke-width="1.4"/><path d="M19 4v16"/></g>
+  <g id="Close" transform="translate(72 48)"><path d="M5 5l14 14M19 5 5 19" stroke-width="2.55"/></g>
+  <g id="Back" transform="translate(96 48)"><path d="M20 12H4m7-7-7 7 7 7"/></g>
+  <g id="Search" transform="translate(120 48)"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></g>
+  <g id="Filter" transform="translate(144 48)"><path d="M2 4h20l-8 9v6l-4 2v-8Z"/></g>
+  <g id="Random" transform="translate(168 48)"><path d="M3 6h2c6 0 7 12 13 12h3m-3-3 3 3-3 3M3 18h2c2 0 3-1 4-3m6-7c1-1.4 2-2 3-2h3m-3-3 3 3-3 3"/></g>
+  <g id="Clear" transform="translate(192 48)"><path d="M13 3q1.5-1.5 3 0l5 5q1.5 1.5 0 3L11 21H8l-5-5q-1.5-1.5 0-3ZM7 9l8 8m-6 4h13"/></g>
+  <g id="Check" transform="translate(0 72)"><path d="M4 13l5 5L20 6"/></g>
+  <g id="Warning" transform="translate(24 72)"><path d="M10 4q2-3 4 0l8 14q1 2-2 2H4q-3 0-2-2ZM12 9v4"/><circle cx="12" cy="16.5" r="1.2" fill="#007cb4" stroke="none"/></g>
+  <g id="Info" transform="translate(48 72)"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="7.6" r="1.35" fill="#007cb4" stroke="none"/><path d="M11 11.3h1V17m-1.4 0h3"/></g>
+  <g id="Folder" transform="translate(72 72)"><path d="M2 18V5a2 2 0 0 1 2-2h5l3 3h8a2 2 0 0 1 2 2v2"/><path d="M2 18l2-8h18l-2.3 9a2 2 0 0 1-2 1H4a2 2 0 0 1-2-2Z" fill="#007cb4" fill-opacity=".15"/></g>
+  <g id="Refresh" transform="translate(96 72)"><path d="M20.5 10a8.5 8.5 0 0 0-16-2m16-4v6h-6M3.5 14a8.5 8.5 0 0 0 16 2m-16 4v-6h6"/></g>
+  <g id="Download" transform="translate(120 72)"><path d="M12 2v13m-5-5 5 5 5-5M3 14v4q0 3 3 3h12q3 0 3-3v-4"/></g>
+  <g id="Home" transform="translate(144 72)"><path d="m2 11 10-9 10 9M5 9v10q0 2 2 2h3v-7h4v7h3q2 0 2-2V9"/></g>
+  <g id="Story" transform="translate(168 72)"><path d="M12 6Q8 3 2 4v15q6-1 10 2 4-3 10-2V4Q16 3 12 6v15"/></g>
+  <g id="Star" transform="translate(192 72)"><path d="m12 2 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1Z"/></g>
+  <g id="Pin" transform="translate(0 96)"><path d="m13 2 9 9-4 1-4 4-1 5-9-9 5-1 4-4ZM3 21l5-5"/></g>
+  <g id="Eye" transform="translate(24 96)"><path d="M1.7 12s4.3-7 10.3-7 10.3 7 10.3 7S18 19 12 19 1.7 12 1.7 12Z"/><circle cx="12" cy="12" r="3.5"/></g>
+  <g id="Drag" transform="translate(48 96)"><path d="M12 2v20M2 12h20M9 5l3-3 3 3M9 19l3 3 3-3M5 9l-3 3 3 3m14-6 3 3-3 3"/></g>
+  <g id="Rotate" transform="translate(72 96)"><path d="M4 4v6h6m-6 0a8.3 8.3 0 1 1 .8 6.2"/></g>
+  <g id="Reset" transform="translate(96 96)"><path d="M4 9h10a6 6 0 1 1 0 12H9M9 3 3 9l6 6"/></g>
+  <g id="Mirror" transform="translate(120 96)"><path d="M12 2v20M8 6l-6 12h6ZM16 6l6 12h-6Z"/></g>
+  <g id="Language" transform="translate(144 96)"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5C6 7 6 17 12 21.5c6-4.5 6-14.5 0-19"/></g>
+  <g id="Display" transform="translate(168 96)"><rect x="2" y="3" width="20" height="15" rx="2.5"/><path d="M8 21h8m-4-3v3M2 14h20"/></g>
+  <g id="Power" transform="translate(192 96)"><path d="M12 2v9M6 5a9 9 0 1 0 12 0"/></g>
+  <g id="Shield" transform="translate(0 120)"><path d="m12 2 9 3v6q0 6-9 11-9-5-9-11V5Zm-4 9 3 3 5-5"/></g>
+  <g id="Network" transform="translate(24 120)"><path d="M2 8a15 15 0 0 1 20 0M5.3 11.5a10 10 0 0 1 13.4 0M8.6 15a5.2 5.2 0 0 1 6.8 0"/><circle cx="12" cy="18.8" r="1.6" fill="#007cb4" stroke="none"/></g>
+  <g id="Clock" transform="translate(48 120)"><circle cx="12" cy="12" r="9.5"/><path d="M12 6.5V12l4.2 2.5"/></g>
+  <g id="More" transform="translate(72 120)"><circle cx="5" cy="12" r="1.8" fill="#007cb4" stroke="none"/><circle cx="12" cy="12" r="1.8" fill="#007cb4" stroke="none"/><circle cx="19" cy="12" r="1.8" fill="#007cb4" stroke="none"/></g>
+  <g id="Save" transform="translate(96 120)"><path d="M3 5q0-2 2-2h11l5 5v11q0 2-2 2H5q-2 0-2-2ZM8 3v6h7V3M7 21v-7h10v7"/></g>
+  <g id="Lock" transform="translate(120 120)"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 14v3"/></g>
+  <g id="MusicNote" transform="translate(144 120)"><path d="M9 17.5V6l11-3v12M9 10l11-3"/><ellipse cx="6" cy="17.5" rx="3" ry="2.6" fill="#007cb4"/><ellipse cx="17" cy="15" rx="3" ry="2.6" fill="#007cb4"/></g>
+  <g id="Left" transform="translate(168 120)"><path d="m15 4-8 8 8 8" stroke-width="2.75"/></g>
+  <g id="Right" transform="translate(192 120)"><path d="m9 4 8 8-8 8" stroke-width="2.75"/></g>
+</svg>

@@ -1,0 +1,36 @@
+晴窗 Aozora · Unity Windows x64 Player
+Unity 6000.3.31f1 • 52445af23368 • Mono
+
+Player-Windows-Mono-6000.3.31f1.pdf
+Unity 官方 Windows Mono Player 第三方通知。各组件的版权及适用条款见该文件。
+Official component credits and license terms for this Unity Player are in the
+accompanying PDF. Component licenses remain in effect.
+
+Mono (Unity Fork) • MIT
+Copyright © 2001-2003 Ximian, Inc.
+Copyright © 2003-2010 Novell, Inc.
+Copyright © 2012 Xamarin Inc
+版权声明及 MIT 许可全文见上述 PDF 第 8、30 页。
+See pages 8 and 30 of the PDF for attribution and the complete MIT license.
+
+FreeType 2.15.0 • FreeType Project License
+本软件部分基于 FreeType 团队的工作。版权信息及许可见上述 PDF 第 10、23–25 页。
+This software is based in part on the work of the FreeType Team.
+Copyright (C) 2006-2026 by David Turner, Robert Wilhelm, and Werner Lemberg.
+See pages 10 and 23–25 of the PDF. https://freetype.org/
+
+Perfect DOS VGA 437 • Zeh Fernando
+Unity 渲染管线的调试界面资源使用此字体。作者允许使用和分发，禁止出售字体或
+借字体获利。请参阅同目录的原始说明 dos437.txt。
+For the font used by the rendering pipeline's debugging UI, see dos437.txt
+for the author's distribution terms. The font may not be sold or monetized.
+https://zehfernando.com/2015/revisiting-vga-fonts/
+https://www.dafont.com/perfect-dos-vga-437.font
+
+Unity Companion License v1.4
+Unity-Companion-License-v1.4.txt 收录许可正文。各包的版权、随包版本和单独的
+第三方条款见上级 Notices 目录内相应包的许可与通知。
+See Unity-Companion-License-v1.4.txt for the license text, and the individual
+package folders under Notices for their own terms, versions and copyrights.
+https://unity.com/legal/licenses/unity-companion-license
+https://unity.com/legal/licenses/unity-package-distribution-license

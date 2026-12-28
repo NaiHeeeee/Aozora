@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="256" height="256">
+  <title>晴窗 Aozora · 小尺寸</title>
+  <defs>
+    <linearGradient id="day" x1="32%" y1="0%" x2="66%" y2="100%">
+      <stop stop-color="#25C8F4"/>
+      <stop offset="1" stop-color="#125EE6"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="156" height="156" rx="34" fill="url(#day)"/>
+  <path d="M25 106Q32 90 51 93C59 63 100 66 105 99Q122 95 134 111Q132 132 112 132H48Q25 132 25 106Z" fill="#FFFFFF"/>
+  <path d="M79 26H47Q26 26 26 47V112Q26 133 47 133H112Q133 133 133 112V80" fill="none" stroke="#FFFFFF" stroke-width="15" stroke-linecap="round"/>
+  <path d="M119 7C126 28 130 32 151 39C130 46 126 50 119 72C112 50 108 46 86 39C108 32 112 28 119 7Z" fill="#FFF17A"/>
+</svg>
