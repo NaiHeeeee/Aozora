@@ -1,12 +1,28 @@
 {
-  "version": "0.2.0",
+  "version": "1.0.0",
   "player": "Aozora-Windows-x64.zip",
   "source": "Aozora-source.zip",
   "checksums": "SHA256SUMS.txt",
-  "release": null,
+  "release": {
+    "tag": "v1.0.0",
+    "sha256": {
+      "Aozora-source.zip": "274dd6f9be965c3bd8f939fd1f29e77f09dc7067f068d53826aad3d34216db83",
+      "Aozora-Windows-x64.zip": "53069ab0a722e15b33d1ed51340c930df956691f8456601cac33c9413997e585",
+      "SHA256SUMS.txt": "09f4d06130918beed2faadfbf91ac9885d05ba7a220b65cfbddbbeca28dd30c7"
+    }
+  },
   "mirrors": {
-    "player": { "baidu": null, "drive": null },
-    "full": { "baidu": null, "drive": null },
-    "resources": { "baidu": null, "drive": null }
+    "player": {
+      "baidu": "https://pan.baidu.com/s/1vHEC6w3lzWk_4waL0lKQ-g?pwd=udkd",
+      "drive": null
+    },
+    "full": {
+      "baidu": "https://pan.baidu.com/s/10UULv-zWjjcGd1TJepNw0A?pwd=v3hy",
+      "drive": null
+    },
+    "resources": {
+      "baidu": null,
+      "drive": null
+    }
   }
 }

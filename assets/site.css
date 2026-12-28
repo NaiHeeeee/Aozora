@@ -180,15 +180,16 @@ pre { white-space: pre-wrap; background: #e7f5ff; color: #154867; padding: 16px 
 .text-block a.related { margin-top: .5em }
 .collection .actions { gap: 0 26px; justify-content: start }
 .collection .actions a { margin-top: 4px }
-.channels { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; width: 100% }
+.channels,.volumes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 12px; width: 100% }
+.volumes { margin-top: 20px }
+.channels .channel:only-child { display: flex; flex-direction: row; gap: 14px; justify-content: center; min-height: 52px; padding: 12px 18px; justify-self: start; min-width: min(100%, 240px); font-size: 16px }
+.collection .channels .channel[data-provider=github]:only-child { padding: 0; min-width: 0; min-height: 44px; background: transparent; border: 0; box-shadow: none; color: var(--link) }
+.collection .channels .channel[data-provider=github]:only-child:hover { text-decoration: underline }
 .collection .channels { margin-top: 18px }
 .channel { display: grid; grid-template-columns: auto 1fr auto; align-items: center; align-content: center; gap: 2px 13px; min-height: 74px; padding: 11px 17px; font-size: 16px; line-height: 1.35; font-weight: 650; border-radius: 11px }
 .channel > .icon:first-child { font-size: 21px }
-.channel[aria-disabled] { background: #e9f5fbbf; color: #45637a; border: 1px solid #b8d6e77a; grid-template-columns: auto 1fr }
-.channel[aria-disabled] .icon { grid-row: 1/3 }
 .channel small { font-size: 13px; font-weight: 450 }
-.player-sheet .channel[aria-disabled] { color: #e2f2fc; background: #ffffff0d; border-color: #c5e4fc38 }
-.player-sheet .channel small { color: #c6e5fa }
+.channel .share-code { display: block; margin-top: 3px; color: #345872; font-size: 14px; font-weight: 550 }
 a.channel { color: var(--navy); background: var(--paper); border: 1px solid #7fc1e5; box-shadow: 0 3px 0 #30749a35 }
 a.channel:hover { border-color: #1580b8; background: #f2fbff }
 a.channel .icon:last-child { color: var(--link); width: 1em }
@@ -279,7 +280,9 @@ footer .icon { width: 20px; height: 20px }
 }
 @media (max-width: 730px) {
   .channels { gap: 8px }
-  .channel,.channel[aria-disabled] { display: flex; flex-direction: column; justify-content: space-between; text-align: center; gap: 5px; padding: 12px 4px; font-size: 14px }
+  .player-sheet .channels,.volumes { grid-template-columns: repeat(2,minmax(0,1fr)) }
+  .channels .channel:only-child,.volumes .channel:only-child { grid-column: 1/-1 }
+  .channel { display: flex; flex-direction: column; justify-content: space-between; text-align: center; gap: 5px; padding: 12px 4px; font-size: 14px }
   .channel > .icon:first-child { font-size: 18px }
   .channel small { font-size: 12px }
   .site-nav { margin-left: auto; font-size: 14px }
@@ -304,7 +307,7 @@ footer .icon { width: 20px; height: 20px }
 }
 @media (max-width: 550px) {
   .channels { gap: 6px }
-  .channel,.channel[aria-disabled] { font-size: 13px; line-height: 1.3 }
+  .channel { font-size: 13px; line-height: 1.3 }
   .channel > span { text-wrap: balance }
   .collection .related { font-size: 14px }
   :root { --mast: 66px; --edge: max(14px,4vw) }
@@ -357,7 +360,7 @@ footer .icon { width: 20px; height: 20px }
   footer nav { column-gap: 17px }
 }
 @media (max-width: 383px) {
-  .channel,.channel[aria-disabled] { font-size: 12px; padding-inline: 3px }
+  .channel { font-size: 12px; padding-inline: 3px }
   .channel small { font-size: 11px }
   .mast { gap: 5px }
   .language { padding: 0 5px; gap: 3px; font-size: 12px }

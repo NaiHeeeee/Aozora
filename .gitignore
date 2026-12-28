@@ -1,7 +1,8 @@
 # Private preview material and test output
-/media/
+/media/*
 *.webp
 *.png
+!/media/azusa.png
 *.zip
 *.ldpack
 *.log
