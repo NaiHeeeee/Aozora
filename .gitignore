@@ -3,6 +3,11 @@
 *.webp
 *.png
 !/media/azusa.png
+!/media/azusa-768.webp
+!/media/azusa-960.webp
+!/media/azusa-1440.webp
+!/media/azusa-1920.webp
+!/assets/arrow.png
 *.zip
 *.ldpack
 *.log

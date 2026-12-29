@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url'
 import { join } from 'node:path'
 import { deepStrictEqual } from 'node:assert/strict'
 import { renderPage } from './lib/pages.mjs'
-import { checkRelease, digest, sceneDigest } from './lib/release.mjs'
+import { checkImages, checkRelease, digest, sceneDigest } from './lib/release.mjs'
 import { languages, route, routes } from './lib/routes.mjs'
 
 const root = fileURLToPath(new URL('.', import.meta.url))
@@ -14,6 +14,7 @@ const release = await checkRelease(config, process.argv[check ? 3 : 2])
 if (release && await digest(join(root,'media','azusa.png')) !== sceneDigest) {
   throw new Error('The website still is missing or differs from the approved reference')
 }
+await checkImages(root)
 
 function structure(value) {
   if (typeof value === 'string' && value.trim()) return 'text'

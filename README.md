@@ -7,7 +7,7 @@
 ## 维护内容
 
 - `content/` 保存四种语言的文案。`lib/pages.mjs` 共用页面结构，`lib/routes.mjs` 管理页面和章节。
-- `assets/` 保存标志、样式和交互逻辑。首页、预览和两仓 README 共用 `media/azusa.png` 的「梓（泳装）」实机画面。只提供这张已核对的静帧，不在网页中加载场景包或音频。
+- `assets/` 保存标志、样式、指针和交互逻辑。首页、预览和两仓 README 共用 `media/azusa.png` 的「梓（泳装）」实机画面。官网只展示这一帧及其缩放版本，不加载场景包或音频。
 - `release.json` 记录程序版本、文件名、标签、附件 SHA-256 和可选镜像。`lib/release.mjs` 独立维护资源仓标签、两卷 ZIP、校验表与图片摘要。
 - [许可与源码](zh-CN/license/)和[隐私与资源](zh-CN/privacy/)分别维护。页面和下载入口变更时应同步检查四个语言版本。
 
@@ -23,6 +23,14 @@ node preview.mjs .\media\azusa.png 4187
 ```
 
 打开[本机首页](http://127.0.0.1:4187/Aozora/)或[下载页](http://127.0.0.1:4187/Aozora/zh-CN/download/)。本机服务只监听回环地址，按 Ctrl+C 退出。构建与预览不向远端写入文件。
+
+## 图片和交互
+
+- 首页和功能预览通过 `picture` 选择 768、960、1440 或 1920 像素宽的 WebP。打开查看器会复用当前图片，选择 `1:1` 才读取原始 PNG。WebP 加载失败时会回退到原图。交互脚本就绪前，预览链接可直接打开高清图。
+- `assets/arrow.png` 由晴窗 1.0.0 的 `LocalCursor` 绘制规则生成。桌面使用原生 32×32 光标，热点为 `(2, 1)`。`assets/pointer.js` 按晴窗客户端的点击和拖尾规则绘制，交互设计参考 [Blue Archive Touch Effect](https://github.com/ZM-Kimu/Blue-Archive-Touch-Effect)。页面无需额外运行库。
+- 主键按住移动和单指横拖可显示轨迹。原生滚动、双指缩放、查看器拖图与页面失焦时停止特效。没有 WebGL2 时只显示轻量点击反馈。系统开启「减少动态效果」后不播放装饰动画。指针轨迹只在当前页面内处理。
+- 仅在需要重新生成图片时运行 `node tools/images.mjs`。此命令会覆盖四张 WebP 和指针 PNG，需本机提供带 `libwebp` 的 FFmpeg。当前编码使用 `2025-07-21-git-8cdb47e47a`、Lanczos 和质量 95。编码器版本可能影响摘要，请逐张核对画面和尺寸，再更新 `lib/release.mjs` 的 `imageHashes`。常规构建和预览会校验图片，无需 FFmpeg。
+- 保留核心脚本 `src` 前的 `data-cfasync="false"` 以及 `defer`，避免 [Rocket Loader 改写加载时序](https://developers.cloudflare.com/speed/optimization/content/rocket-loader/ignore-javascripts/)。本站脚本不做访问统计，线上托管环境可能加载 [Cloudflare Web Analytics](https://developers.cloudflare.com/speed/observatory/rum-beacon/)。
 
 ## 发布检查
 

@@ -12,7 +12,7 @@
   <link rel="alternate" hreflang="ja" href="../../ja/preview/">
   <link rel="icon" href="../../assets/aozora.svg">
   <link rel="stylesheet" href="../../assets/site.css">
-  <script defer src="../../assets/site.js"></script>
+  <script data-cfasync="false" defer src="../../assets/site.js"></script>
 </head>
 <body class="preview">
   <a class="skip" href="#main">Skip to content</a>
@@ -34,10 +34,13 @@
   <main id="main"><div class="scene-heading">
         <a href="../../en/"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>Home</a>
         <h1>Azusa (Swimsuit)</h1>
-        <button class="open-image" type="button"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg>Enlarge</button>
+        <a class="open-image" href="../../media/azusa-1920.webp"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg>Enlarge</a>
       </div>
       <figure>
-        <button type="button" class="still open-image" aria-label="Enlarge · Azusa (Swimsuit)"><img class="azusa" width="1920" height="1080" fetchpriority="high" src="../../media/azusa.png" alt="Azusa (Swimsuit) by the sea at sunset. Her name and the Wallpaper button are at the top left. Scene options, Music and Camera are at the bottom left, and Library is at the bottom right."></button>
+        <a class="still open-image" href="../../media/azusa-1920.webp" aria-label="Enlarge · Azusa (Swimsuit)"><picture>
+          <source type="image/webp" srcset="../../media/azusa-768.webp 768w, ../../media/azusa-960.webp 960w, ../../media/azusa-1440.webp 1440w, ../../media/azusa-1920.webp 1920w" sizes="(max-width: 730px) 92vw, min(92vw, 1660px, max(676px, 160svh - 535px))">
+          <img class="azusa" width="1920" height="1080" decoding="async" fetchpriority="high" src="../../media/azusa.png" alt="Azusa (Swimsuit) by the sea at sunset. Her name and the Wallpaper button are at the top left. Scene options, Music and Camera are at the bottom left, and Library is at the bottom right.">
+        </picture></a>
         <figcaption>Memorial Lobby · Test build · Simplified Chinese UI</figcaption>
       </figure>
       <div class="topics" role="tablist" aria-label="Preview">
@@ -53,8 +56,8 @@
           <button type="button" class="zoom" aria-pressed="false" aria-label="Actual size" data-fit="Fit to window" data-actual="Actual size">1:1</button>
           <button type="button" class="dismiss" aria-label="Close" autofocus><svg class="icon" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
         </div>
-        <div class="photo" tabindex="0" role="group" aria-label="At actual size, drag or use the arrow keys to pan."><img class="azusa" width="1920" height="1080" fetchpriority="high" src="../../media/azusa.png" alt="Azusa (Swimsuit) by the sea at sunset. Her name and the Wallpaper button are at the top left. Scene options, Music and Camera are at the bottom left, and Library is at the bottom right."></div>
-        <p>At actual size, drag or use the arrow keys to pan.</p>
+        <div class="photo" tabindex="0" role="group" aria-label="At actual size, drag or use the arrow keys to pan."></div>
+        <p role="status" data-error="The original image could not load. Select 1:1 to try again.">At actual size, drag or use the arrow keys to pan.</p>
       </dialog></main>
   <footer>
     <nav aria-label="Navigation"><a href="../../en/">Home</a><a href="../../en/download/">Downloads</a><a href="../../en/changelog/">Updates</a><a href="../../en/guide/">Guide</a><a href="../../en/faq/">FAQ</a><a href="../../en/license/">Licenses and source</a><a href="../../en/privacy/">Privacy and resources</a></nav>

@@ -12,7 +12,7 @@
   <link rel="alternate" hreflang="ja" href="../../ja/preview/">
   <link rel="icon" href="../../assets/aozora.svg">
   <link rel="stylesheet" href="../../assets/site.css">
-  <script defer src="../../assets/site.js"></script>
+  <script data-cfasync="false" defer src="../../assets/site.js"></script>
 </head>
 <body class="preview">
   <a class="skip" href="#main">本文へ移動</a>
@@ -34,10 +34,13 @@
   <main id="main"><div class="scene-heading">
         <a href="../../ja/"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>ホーム</a>
         <h1>アズサ（水着）</h1>
-        <button class="open-image" type="button"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg>拡大表示</button>
+        <a class="open-image" href="../../media/azusa-1920.webp"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg>拡大表示</a>
       </div>
       <figure>
-        <button type="button" class="still open-image" aria-label="拡大表示 · アズサ（水着）"><img class="azusa" width="1920" height="1080" fetchpriority="high" src="../../media/azusa.png" alt="夕暮れの海辺のアズサ（水着）。左上にキャラクター名と「壁紙に設定」、左下に「シーン設定」「音楽」「視点」、右下に「ライブラリ」が表示されています。"></button>
+        <a class="still open-image" href="../../media/azusa-1920.webp" aria-label="拡大表示 · アズサ（水着）"><picture>
+          <source type="image/webp" srcset="../../media/azusa-768.webp 768w, ../../media/azusa-960.webp 960w, ../../media/azusa-1440.webp 1440w, ../../media/azusa-1920.webp 1920w" sizes="(max-width: 730px) 92vw, min(92vw, 1660px, max(676px, 160svh - 535px))">
+          <img class="azusa" width="1920" height="1080" decoding="async" fetchpriority="high" src="../../media/azusa.png" alt="夕暮れの海辺のアズサ（水着）。左上にキャラクター名と「壁紙に設定」、左下に「シーン設定」「音楽」「視点」、右下に「ライブラリ」が表示されています。">
+        </picture></a>
         <figcaption>メモリアルロビー · テスト版の画面 · 中国語（簡体字）</figcaption>
       </figure>
       <div class="topics" role="tablist" aria-label="機能紹介">
@@ -53,8 +56,8 @@
           <button type="button" class="zoom" aria-pressed="false" aria-label="原寸表示" data-fit="ウィンドウに合わせる" data-actual="原寸表示">1:1</button>
           <button type="button" class="dismiss" aria-label="閉じる" autofocus><svg class="icon" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
         </div>
-        <div class="photo" tabindex="0" role="group" aria-label="原寸表示では、ドラッグまたは矢印キーで画像を移動できます。"><img class="azusa" width="1920" height="1080" fetchpriority="high" src="../../media/azusa.png" alt="夕暮れの海辺のアズサ（水着）。左上にキャラクター名と「壁紙に設定」、左下に「シーン設定」「音楽」「視点」、右下に「ライブラリ」が表示されています。"></div>
-        <p>原寸表示では、ドラッグまたは矢印キーで画像を移動できます。</p>
+        <div class="photo" tabindex="0" role="group" aria-label="原寸表示では、ドラッグまたは矢印キーで画像を移動できます。"></div>
+        <p role="status" data-error="原寸画像を読み込めませんでした。1:1 を選んで再試行してください。">原寸表示では、ドラッグまたは矢印キーで画像を移動できます。</p>
       </dialog></main>
   <footer>
     <nav aria-label="サイトメニュー"><a href="../../ja/">ホーム</a><a href="../../ja/download/">ダウンロード</a><a href="../../ja/changelog/">更新履歴</a><a href="../../ja/guide/">使い方</a><a href="../../ja/faq/">よくある質問</a><a href="../../ja/license/">ライセンスとソースコード</a><a href="../../ja/privacy/">プライバシーとリソース</a></nav>

@@ -6,11 +6,11 @@ import { createHash } from 'node:crypto'
 import { fileURLToPath } from 'node:url'
 import { resolve, extname } from 'node:path'
 import { languages, routes, route } from './lib/routes.mjs'
-import { sceneDigest } from './lib/release.mjs'
+import { checkImages, imageHashes, sceneDigest } from './lib/release.mjs'
 
-const types = {'.html':'text/html; charset=utf-8', '.css':'text/css; charset=utf-8', '.js':'text/javascript; charset=utf-8', '.svg':'image/svg+xml', '.png':'image/png'}
+const types = {'.html':'text/html; charset=utf-8', '.css':'text/css; charset=utf-8', '.js':'text/javascript; charset=utf-8', '.svg':'image/svg+xml', '.png':'image/png', '.webp':'image/webp'}
 const prefix = '/Aozora/'
-const pages = new Set(['index.html','assets/aozora.svg','assets/site.css','assets/site.js','LICENSE'])
+const pages = new Set(['index.html','assets/aozora.svg','assets/site.css','assets/site.js','assets/pointer.js','LICENSE', ...Object.keys(imageHashes)])
 for (const lang of Object.keys(languages)) for (const page of routes) pages.add(route(lang, page) + 'index.html')
 
 export async function preview(root, scene, port) {
@@ -18,6 +18,7 @@ export async function preview(root, scene, port) {
   if (createHash('sha256').update(picture).digest('hex') !== sceneDigest) {
     throw new Error('The selected Azusa capture does not match the reference PNG')
   }
+  await checkImages(root)
   const server = createServer(async (request, response) => {
     response.setHeader('Cache-Control', 'no-store')
     response.setHeader('X-Content-Type-Options','nosniff')

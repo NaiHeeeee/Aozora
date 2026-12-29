@@ -12,7 +12,7 @@
   <link rel="alternate" hreflang="ja" href="../../ja/preview/">
   <link rel="icon" href="../../assets/aozora.svg">
   <link rel="stylesheet" href="../../assets/site.css">
-  <script defer src="../../assets/site.js"></script>
+  <script data-cfasync="false" defer src="../../assets/site.js"></script>
 </head>
 <body class="preview">
   <a class="skip" href="#main">跳到正文</a>
@@ -34,10 +34,13 @@
   <main id="main"><div class="scene-heading">
         <a href="../../zh-CN/"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>首页</a>
         <h1>梓（泳装）</h1>
-        <button class="open-image" type="button"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg>放大查看</button>
+        <a class="open-image" href="../../media/azusa-1920.webp"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg>放大查看</a>
       </div>
       <figure>
-        <button type="button" class="still open-image" aria-label="放大查看 · 梓（泳装）"><img class="azusa" width="1920" height="1080" fetchpriority="high" src="../../media/azusa.png" alt="夕阳下海边的梓（泳装）。左上角是角色名牌和设为壁纸按钮，左下角是场景选项、音乐和视角，右下角是场景库。"></button>
+        <a class="still open-image" href="../../media/azusa-1920.webp" aria-label="放大查看 · 梓（泳装）"><picture>
+          <source type="image/webp" srcset="../../media/azusa-768.webp 768w, ../../media/azusa-960.webp 960w, ../../media/azusa-1440.webp 1440w, ../../media/azusa-1920.webp 1920w" sizes="(max-width: 730px) 92vw, min(92vw, 1660px, max(676px, 160svh - 535px))">
+          <img class="azusa" width="1920" height="1080" decoding="async" fetchpriority="high" src="../../media/azusa.png" alt="夕阳下海边的梓（泳装）。左上角是角色名牌和设为壁纸按钮，左下角是场景选项、音乐和视角，右下角是场景库。">
+        </picture></a>
         <figcaption>记忆大厅 · 客户端测试版实拍 · 简体中文界面</figcaption>
       </figure>
       <div class="topics" role="tablist" aria-label="功能预览">
@@ -53,8 +56,8 @@
           <button type="button" class="zoom" aria-pressed="false" aria-label="原始大小" data-fit="适应窗口" data-actual="原始大小">1:1</button>
           <button type="button" class="dismiss" aria-label="关闭" autofocus><svg class="icon" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
         </div>
-        <div class="photo" tabindex="0" role="group" aria-label="原始大小下可拖动图片或用方向键移动。"><img class="azusa" width="1920" height="1080" fetchpriority="high" src="../../media/azusa.png" alt="夕阳下海边的梓（泳装）。左上角是角色名牌和设为壁纸按钮，左下角是场景选项、音乐和视角，右下角是场景库。"></div>
-        <p>原始大小下可拖动图片或用方向键移动。</p>
+        <div class="photo" tabindex="0" role="group" aria-label="原始大小下可拖动图片或用方向键移动。"></div>
+        <p role="status" data-error="原图加载失败。请再次选择 1:1 重试。">原始大小下可拖动图片或用方向键移动。</p>
       </dialog></main>
   <footer>
     <nav aria-label="网站导航"><a href="../../zh-CN/">首页</a><a href="../../zh-CN/download/">下载中心</a><a href="../../zh-CN/changelog/">更新日志</a><a href="../../zh-CN/guide/">使用指南</a><a href="../../zh-CN/faq/">常见问题</a><a href="../../zh-CN/license/">许可与源码</a><a href="../../zh-CN/privacy/">隐私与资源</a></nav>

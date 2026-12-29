@@ -4,6 +4,12 @@
 const one = query => document.querySelector(query)
 const all = query => [...document.querySelectorAll(query)]
 const language = one('.language select')
+const still = one('picture .azusa')
+if (still) {
+  const fallback = () => still.parentElement.querySelector('source')?.remove()
+  still.addEventListener('error', fallback, { once: true })
+  if (still.complete && !still.naturalWidth) fallback()
+}
 if (document.body.classList.contains('download') && ['#license', '#privacy'].includes(location.hash)) {
   location.replace('../' + location.hash.slice(1) + '/')
 }
@@ -33,6 +39,12 @@ document.addEventListener('keydown', e => {
 function bindPreview() {
   const tabs = all('[role="tab"]')
   function select(tab, move) {
+    const previous = tabs.find(item => item.getAttribute('aria-selected') === 'true')
+    if (previous && previous !== tab) {
+      tab.style.setProperty('--tab-from', (previous.offsetLeft - tab.offsetLeft) + 'px')
+      tab.style.setProperty('--tab-ratio', previous.offsetWidth / tab.offsetWidth)
+      tab.classList.add('switched')
+    }
     for (const item of tabs) {
       const active = item === tab
       item.setAttribute('aria-selected', String(active))
@@ -60,24 +72,77 @@ function bindPreview() {
   const dialog = one('#lightbox')
   const photo = one('.photo')
   const zoom = one('.zoom')
+  const hint = dialog.querySelector('[role="status"]')
+  const preview = new Image()
+  preview.className = 'azusa'
+  preview.alt = still.alt
+  preview.onerror = () => {
+    if (preview.src !== still.src) preview.src = still.src
+    else hint.textContent = hint.dataset.error
+  }
+  let original
   let opener
   let drag
+  function showPreview() {
+    if (!dialog.open || original || !still.complete) return
+    if (!still.naturalWidth) {
+      hint.textContent = hint.dataset.error
+      return
+    }
+    if (preview.src !== still.currentSrc) preview.src = still.currentSrc
+    if (!photo.firstChild) photo.append(preview)
+  }
+  still.addEventListener('load',showPreview)
+  still.addEventListener('error',showPreview)
   function magnify(active) {
+    hint.textContent = photo.getAttribute('aria-label')
     photo.classList.toggle('native',active)
     zoom.setAttribute('aria-pressed', String(active))
     zoom.setAttribute('aria-label', active ? zoom.dataset.fit : zoom.dataset.actual)
     zoom.textContent = active ? zoom.dataset.fit : '1:1'
     if (active) {
+      if (!original && (preview.src !== still.src || (preview.complete && !preview.naturalWidth))) {
+        photo.setAttribute('aria-busy','true')
+        original = new Image()
+        original.className = 'azusa'
+        original.alt = still.alt
+        original.onload = () => {
+          photo.replaceChildren(original)
+          photo.removeAttribute('aria-busy')
+        }
+        original.onerror = () => {
+          original = null
+          photo.removeAttribute('aria-busy')
+          showPreview()
+          if (photo.classList.contains('native')) {
+            magnify(false)
+            hint.textContent = hint.dataset.error
+          }
+        }
+        original.src = still.src
+      }
       photo.scrollLeft = 0
       photo.scrollTop = 0
       photo.focus({preventScroll:true})
     }
   }
-  all('.open-image').forEach(trigger => trigger.addEventListener('click', () => {
-    opener = trigger
-    dialog.showModal()
-    magnify(false)
-  }))
+  // Before enhancement these links open the high-resolution image directly.
+  all('.open-image').forEach(trigger => {
+    trigger.addEventListener('click', event => {
+      if (!dialog.showModal || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return
+      event.preventDefault()
+      opener = trigger
+      dialog.showModal()
+      magnify(false)
+      showPreview()
+    })
+    trigger.addEventListener('keydown', event => {
+      if (event.key === ' ') {
+        event.preventDefault()
+        trigger.click()
+      }
+    })
+  })
   one('.dismiss').addEventListener('click', () => dialog.close())
   dialog.addEventListener('click', event => {
     if (event.target !== dialog) return
@@ -156,19 +221,47 @@ if (one('#lightbox')) bindPreview()
 if (one('.questions')) bindFAQ()
 if (one('.manual')) {
   const links = all('.manual nav a')
+  const sections = links.map(link => document.getElementById(link.hash.slice(1)))
+  let positions, current, frame
   function currentSection() {
-    const sectionTop = link => document.getElementById(link.hash.slice(1)).getBoundingClientRect().top
+    frame = 0
+    const y = scrollY
+    positions ??= sections.map(section => section.getBoundingClientRect().top + y)
     // Several final chapters can share the same maximum scroll position.
-    const active = document.documentElement.scrollHeight - scrollY - innerHeight < 2
-      ? links.find(link => link.hash === location.hash && sectionTop(link) >= -1) || links.at(-1)
-      : links.findLast(link => sectionTop(link) < 150) || links[0]
-    for (const link of links) {
-      if (link === active) link.setAttribute('aria-current','location')
-      else link.removeAttribute('aria-current')
-    }
+    const active = document.documentElement.scrollHeight - y - innerHeight < 2
+      ? links.find((link,i) => link.hash === location.hash && positions[i] >= y - 1) || links.at(-1)
+      : links.findLast((link,i) => positions[i] < y + 150) || links[0]
+    if (active === current) return
+    current?.removeAttribute('aria-current')
+    active.setAttribute('aria-current','location')
+    current = active
   }
-  window.addEventListener('scroll', currentSection, { passive:true })
-  window.addEventListener('hashchange', currentSection)
-  window.addEventListener('resize', currentSection)
+  function schedule() {
+    frame ||= requestAnimationFrame(currentSection)
+  }
+  function remeasure() {
+    positions = null
+    schedule()
+  }
+  window.addEventListener('scroll', schedule, { passive:true })
+  window.addEventListener('hashchange', schedule)
+  window.addEventListener('resize', remeasure)
+  const observer = new ResizeObserver(remeasure)
+  observer.observe(one('.manual'))
+  observer.observe(one('.page-intro'))
   currentSection()
 }
+
+// Keep pointer rendering off the critical path. The controls work independently.
+const motion = matchMedia('(prefers-reduced-motion: no-preference)')
+function loadPointer() {
+  if (!motion.matches) return
+  motion.removeEventListener('change', loadPointer)
+  requestAnimationFrame(() => setTimeout(() => {
+    import('./pointer.js').catch(() => {
+      // Leave native click targets and CSS feedback usable if the module is offline.
+    })
+  }, 0))
+}
+motion.addEventListener('change', loadPointer)
+loadPointer()

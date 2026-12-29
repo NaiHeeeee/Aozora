@@ -1,3 +1,4 @@
 * text=auto eol=lf
 LICENSE -text -whitespace
 *.png binary
+*.webp binary
