@@ -1,0 +1,119 @@
+# SPDX-License-Identifier: MPL-2.0
+name: Regression
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: pwsh
+
+jobs:
+  fixtures:
+    name: ${{ matrix.suite }} / ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2025]
+        suite: [LumaDeck, ResourceUpdater]
+        include:
+          - suite: LumaDeck
+            project: Tests/LumaDeck.Tests.csproj
+          - suite: ResourceUpdater
+            project: Tools/ResourceUpdater.Tests/ResourceUpdater.Tests.csproj
+    env:
+      DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+      DOTNET_NOLOGO: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        id: dotnet
+        with:
+          dotnet-version: '9.0.x'
+          skip-lts-prepass: true
+
+      # A newer preinstalled SDK would otherwise win. Only these jobs create global.json.
+      - name: Select .NET 9 SDK
+        env:
+          SDK_VERSION: ${{ steps.dotnet.outputs.dotnet-version }}
+        run: |
+          if ($env:SDK_VERSION -notmatch '^9\.0\.\d+$') { throw "Unexpected SDK $env:SDK_VERSION" }
+          if (!(Test-Path ./global.json)) {
+            dotnet new globaljson --sdk-version $env:SDK_VERSION --roll-forward disable
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          }
+          $sdk = dotnet --version
+          if ($LASTEXITCODE -or $sdk -notmatch '^9\.0\.\d+$') { throw "Expected .NET 9, got $sdk" }
+          "Using .NET SDK $sdk"
+
+      - name: Restore
+        run: dotnet restore "${{ matrix.project }}"
+
+      # RegionChecks imports embedded WebP fixtures and verifies the generated PNG.
+      - name: Install FFmpeg on Ubuntu
+        if: matrix.suite == 'ResourceUpdater' && runner.os == 'Linux'
+        shell: bash
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg
+
+      - name: Install FFmpeg on Windows
+        if: matrix.suite == 'ResourceUpdater' && runner.os == 'Windows'
+        run: |
+          $zip = Join-Path $env:RUNNER_TEMP 'ffmpeg.zip'
+          $url = 'https://github.com/GyanD/codexffmpeg/releases/download/9.1/ffmpeg-9.1-essentials_build.zip'
+          Invoke-WebRequest -Uri $url -OutFile $zip -MaximumRetryCount 2 -RetryIntervalSec 5
+          $expected = 'b9bbbb3acece000cbeec994f856649354e52c773807841e78908374b24d658fd'
+          if ((Get-FileHash $zip -Algorithm SHA256).Hash -ne $expected) { throw 'FFmpeg checksum mismatch' }
+          Expand-Archive -LiteralPath $zip -DestinationPath $env:RUNNER_TEMP
+          $bin = Join-Path $env:RUNNER_TEMP 'ffmpeg-9.1-essentials_build/bin'
+          Add-Content -LiteralPath $env:GITHUB_PATH -Value $bin
+
+      - name: Check FFmpeg
+        if: matrix.suite == 'ResourceUpdater'
+        run: ffmpeg -hide_banner -version
+
+      # Both projects are executables. Passing a library argument enables real resource checks.
+      - name: Run fixture tests
+        run: dotnet run --project "${{ matrix.project }}" --configuration Release --no-restore
+
+  scripts:
+    name: Scene coverage and source archive
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        id: checkout
+        with:
+          persist-credentials: false
+
+      - name: Check scene selection and coverage
+        run: |
+          $PSVersionTable.PSVersion
+          if ($PSVersionTable.PSVersion.Major -ne 7) { throw 'PowerShell 7 required' }
+          ./Tests/Test-SceneCoverage.ps1
+
+      # The reviewed-index check requires a clean checkout. Keep the ZIP outside it.
+      - name: Verify base source archive and rejection cases
+        if: "!cancelled() && steps.checkout.outcome == 'success'"
+        run: |
+          $zip = Join-Path $env:RUNNER_TEMP 'Aozora-source.zip'
+          git archive --format=zip --output=$zip HEAD -- . ':(exclude)Modules/SpineUnity'
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          ./Tests/Test-ReleaseArchives.ps1 -SourceArchive $zip

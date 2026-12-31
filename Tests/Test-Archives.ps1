@@ -210,15 +210,16 @@ function Test-OpenArchive($Zip, [string]$File, [bool]$Player) {
                 }
                 if (!$sourcePaths.Contains($name)) { throw "Untracked source entry $name" }
                 if ($name -cin $artwork -or $name -cin $binaryNotices.Keys) { continue }
-                if (($name -cnotin '.gitattributes','.gitignore','Build.ps1','Check.ps1','Pack.ps1','Release.ps1','README.md','LICENSE','THIRD-PARTY-LICENSES.txt','THIRD-PARTY.md','Packages/versions.json' -and
+                $isWorkflow = $name -ceq '.github/workflows/regression.yml'
+                if ((!$isWorkflow -and $name -cnotin '.gitattributes','.gitignore','Build.ps1','Check.ps1','Pack.ps1','Release.ps1','README.md','LICENSE','THIRD-PARTY-LICENSES.txt','THIRD-PARTY.md','Packages/versions.json' -and
                      $name -cnotmatch '^(Assets|Tools|Tests|Notices|ProjectSettings|Modules/SpineUnity)/|^Docs/(Aozora|Release|PRIVACY|Spine)\.md$') -or
                     $name -match '^Assets/Spine(/|\.meta$)|(^|/)(spine-runtimes(-[0-9a-f]+)?|spine-csharp|spine-unity|spine-timeline)(/|$)' -or
                     $name -match '(^|/)(Build|Library|Temp|bin|obj)(/|$)' -or
-                    ($name -cne 'LICENSE' -and $name -notmatch '\.(gitignore|gitattributes|cs|meta|asset|unity|mixer|shader|json|asmdef|svg|py|ps1|csproj|cpp|rc|manifest|md|txt)$')) {
+                    (!$isWorkflow -and $name -cne 'LICENSE' -and $name -notmatch '\.(gitignore|gitattributes|cs|meta|asset|unity|mixer|shader|json|asmdef|svg|py|ps1|csproj|cpp|rc|manifest|md|txt)$')) {
                     throw "Unexpected source entry $name"
                 }
                 $content = Read-ArchiveText $entry
-                if ($name -match '\.(cs|cpp|ps1|py|rc|shader)$' -and
+                if (($isWorkflow -or $name -match '\.(cs|cpp|ps1|py|rc|shader)$') -and
                     ($content -cnotmatch '(?m)^(//|#) SPDX-License-Identifier: MPL-2\.0\r?$' -or
                      $content -match '(?m)^\s*namespace Spine(\.|\s|$)|^\s*(//|#) SPDX-License-Identifier: (A?GPL|LGPL)-')) {
                     throw "Unexpected source license or runtime implementation in $name"

@@ -68,12 +68,23 @@ $editor = 'C:\Program Files\Unity\Hub\Editor\6000.3.31f1\Editor\Unity.exe'
 
 ## 验证
 
-无场景时可以运行以下检查。测试播放器单独保存偏好，窗口测试在独立桌面运行。截图和日志保存在本机 `Build\Checks`。
+### 自动回归测试
+
+[Regression](.github/workflows/regression.yml) 在推送到 `main`、向 `main` 提交或更新拉取请求时运行，也可在 Actions 页面手动触发。Windows 和 Ubuntu 分别执行两套 .NET 9 控制台测试。Ubuntu 还会用 PowerShell 7 检查场景覆盖逻辑，并从干净的 Git 检出目录验证基础版源码归档及异常样本。
+
+在仓库根目录运行以下命令即可复现三项样例测试。请使用 .NET 9 SDK 和 PowerShell 7。首次还原资源更新器需要访问 NuGet，其头像测试还需要 PATH 中的 `ffmpeg` 支持 WebP 解码和 PNG 编码。测试使用临时目录和内嵌样例，无需 Unity、Spine 模块、发布密钥或游戏资源。两个工程都用 `dotnet run` 执行，不传资源库路径。
 
 ```powershell
-dotnet run --project Tests
-dotnet run --project Tools/ResourceUpdater.Tests
-.\Tests\Test-SceneCoverage.ps1
+dotnet run --project Tests/LumaDeck.Tests.csproj --configuration Release
+dotnet run --project Tools/ResourceUpdater.Tests/ResourceUpdater.Tests.csproj --configuration Release
+./Tests/Test-SceneCoverage.ps1
+```
+
+### 本机播放器验证
+
+以下步骤需要 Windows 和 Unity。测试播放器单独保存偏好，窗口测试在独立桌面运行。截图和日志保存在本机 `Build\Checks`。
+
+```powershell
 .\Build.ps1 -Editor $editor -PreferenceTest
 .\Tests\Test-Standalone.ps1
 ```

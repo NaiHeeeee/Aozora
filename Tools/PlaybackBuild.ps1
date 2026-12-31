@@ -10,7 +10,7 @@ function Assert-DistributionNotices([string]$Root) {
     if ((Get-FileHash -LiteralPath "$Root\LICENSE").Hash -cne 'FAB3DD6BDAB226F1C08630B1DD917E11FCB4EC5E1E020E2C16F83A0A13863E85') {
         throw 'Use the unmodified Mozilla Public License 2.0 text.'
     }
-    $text = [IO.File]::ReadAllText("$Root\THIRD-PARTY-LICENSES.txt")
+    $text = [IO.File]::ReadAllText((Join-Path $Root "THIRD-PARTY-LICENSES.txt"))
     if ($text -cnotmatch '(?m)https://github\.com/NaiHeeeee/Aozora$' -or !$text.Contains('Spine Editor') -or
         $text -cnotmatch '(?s)(Spine Runtimes License Agreement\nLast updated July 28, 2023\..*?)\n\n\[2\].*?(Spine Runtimes License Agreement\nLast updated November 14, 2026\..*)\z') {
         throw 'Incomplete third-party notices.'

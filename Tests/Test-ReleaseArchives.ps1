@@ -87,6 +87,11 @@ function Invoke-ArchiveRejections([string]$Path, [bool]$Player) {
             Test-Rejection 'Notices/WindowsMono/other.pdf' 'Untracked source entry'
             Test-Rejection 'Assets/Spine/Runtime.cs' 'Untracked source entry'
             Test-Rejection 'Tools/Unreviewed.ps1' 'Untracked source entry'
+            Test-Rejection '.github/workflows/other.yml' 'Untracked source entry'
+            Test-Rejection '.github/workflows/regression.yml' 'Unexpected source license'
+            $header = "# SPDX-License-Identifier: MPL-2.0`n"
+            Test-Rejection '.github/workflows/regression.yml' 'Unexpected binary or private data' ($header + $privateKey)
+            Test-Rejection '.github/workflows/regression.yml' 'Altered .github/workflows/regression.yml' ($header + 'name: changed')
             Test-Rejection 'Assets/Player/Viewer.cs' 'Unexpected source license'
             Test-Rejection 'Assets/Player/Viewer.cs' 'Unexpected source license' ("// SPDX-License-Identifier: MPL-2.0" + [char]10 + 'namespace Spine { }')
             if ($WithSpine) {
