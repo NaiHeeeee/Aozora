@@ -125,10 +125,17 @@ namespace LumaDeck
                 report?.Invoke(status);
                 try
                 {
-                    using var input = File.OpenRead(Cache(hash));
-                    if (input.Length != (long)Packs[hash]["bytes"]) continue;
-                    if (Hash(input, cancel, status == null ? null : status.Read) == hash) valid.Add(hash);
-                    done += input.Length;
+                    string path = Cache(hash);
+                    using (var input = File.OpenRead(path))
+                    {
+                        if (input.Length == (long)Packs[hash]["bytes"])
+                        {
+                            if (Hash(input, cancel, status == null ? null : status.Read) == hash) valid.Add(hash);
+                            done += input.Length;
+                        }
+                    }
+                    // Plan inspection is read-only. Never remove an unreadable or locked cache.
+                    if (Online && failures != null && !valid.Contains(hash)) File.Delete(path);
                 }
                 catch (Exception e) when (failures != null && (e is IOException or UnauthorizedAccessException or InvalidDataException))
                 {
@@ -140,32 +147,94 @@ namespace LumaDeck
             return valid;
         }
 
-        internal void Fetch(string hash, string destination, CancellationToken cancel, Action<long> progress)
+        string Partial(string hash) => Under(Root, ".updates/" + hash + ".ldpack.part");
+
+        // Snapshot only for estimates. Fetch always re-reads the length under exclusive access.
+        long Prefix(string hash, CancellationToken cancel, bool verifyComplete = false)
         {
-            string temp = Under(Path.GetDirectoryName(destination), ".incoming-" + Guid.NewGuid().ToString("N"));
-            long size = (long)Packs[hash]["bytes"];
+            if (!Online) return 0;
             try
             {
-                using (var output = new FileStream(temp, FileMode.CreateNew, FileAccess.ReadWrite, FileShare.None))
+                var file = new FileInfo(Partial(hash));
+                long size = (long)Packs[hash]["bytes"];
+                if (!file.Exists || file.Length > size) return 0;
+                if (verifyComplete && file.Length == size)
                 {
-                    transport.CopyTo(hash, ((long)Packs[hash]["version"]).ToString(CultureInfo.InvariantCulture),
-                        output, size, cancel, progress);
-                    output.Flush(true);
-                    output.Position = 0;
-                    Require(output.Length == size && Hash(output, cancel) == hash, "分包校验失败 " + hash);
+                    using var input = file.OpenRead();
+                    if (Hash(input, cancel) != hash) return 0;
+                }
+                return file.Length;
+            }
+            catch (Exception e) when (e is IOException or UnauthorizedAccessException) { }
+            return 0;
+        }
+
+        static void Discard(string path)
+        {
+            try { File.Delete(path); }
+            catch (IOException) { }
+            catch (UnauthorizedAccessException) { }
+        }
+
+        void Fetch(string hash, string destination, CancellationToken cancel, Action<long> progress,
+            LibraryCheck.Progress status)
+        {
+            string temp = Online ? Partial(hash) :
+                Under(Path.GetDirectoryName(destination), ".incoming-" + Guid.NewGuid().ToString("N"));
+            long size = (long)Packs[hash]["bytes"];
+            string version = ((long)Packs[hash]["version"]).ToString(CultureInfo.InvariantCulture);
+            bool discard = false;
+            try
+            {
+                using (var output = new FileStream(temp, Online ? FileMode.OpenOrCreate : FileMode.CreateNew,
+                    FileAccess.ReadWrite, FileShare.None))
+                {
+                    discard = !Online;
+                    try { Receive(output, hash, version, size, cancel, progress, status); }
+                    finally { discard |= output.Length == 0; }
                 }
                 cancel.ThrowIfCancellationRequested();
                 if (File.Exists(destination)) File.Replace(temp, destination, null);
                 else File.Move(temp, destination);
             }
-            finally { if (File.Exists(temp)) File.Delete(temp); }
+            finally { if (discard) Discard(temp); }
+        }
+
+        void Receive(FileStream output, string hash, string version, long size, CancellationToken cancel,
+            Action<long> progress, LibraryCheck.Progress status)
+        {
+            if (output.Length > size) output.SetLength(0);
+            bool usedPrefix = output.Length > 0;
+            if (Online) progress(output.Length);
+            for (int pass = 0; ; pass++)
+            {
+                cancel.ThrowIfCancellationRequested();
+                if (output.Length < size)
+                    transport.CopyTo(hash, version, output, size, cancel, progress, state: (retry, resume) =>
+                    {
+                        if (retry == 0) usedPrefix = resume;
+                        status?.NetworkState(retry, resume);
+                    });
+                output.Flush(true);
+                output.Position = 0;
+                if (output.Length == size && Hash(output, cancel) == hash) return;
+                // An unverified prefix can be corrupt. Allow a single clean recovery.
+                output.SetLength(0);
+                progress(0);
+                Require(usedPrefix && pass == 0, "分包校验失败 " + hash);
+            }
         }
 
         public long RequiredSpace(IEnumerable<ResourceItem> selection)
         {
             var rows = ExpandSelection(selection);
+            return Space(rows, Bytes(rows));
+        }
+
+        long Space(IReadOnlyList<ResourceItem> rows, long transfer)
+        {
             long extra = rows.SelectMany(i => i.Hashes).Distinct().Where(d => !local.Contains(d)).Sum(d => (long)Parts[d]["bytes"]);
-            return rows.Count == 0 ? 0 : checked(Bytes(rows) + extra + catalogBytes + 1024 * 1024);
+            return rows.Count == 0 ? 0 : checked(transfer + extra + catalogBytes + 1024 * 1024);
         }
 
         void CheckRoot()
@@ -199,34 +268,36 @@ namespace LumaDeck
             }
             ExcludeConflicts();
             if (chosen.Count == 0 || FullLibrary && result.Failed.Count > 0) return result;
-            Store.CheckSpace(RequiredSpace(chosen), new DriveInfo(Path.GetPathRoot(Root)).AvailableFreeSpace);
-            Directory.CreateDirectory(Under(Root, ".updates"));
-            if (library == null && !File.Exists(Under(Root, ".updates/initializing")))
-                Store.Create(Root, ".updates/initializing", Utf8.GetBytes("LumaDeck\n"));
             var failures = new Dictionary<string, string>();
             var needed = Needed(chosen).ToArray();
             var valid = VerifiedCache(needed, cancel, report, failures);
             var fetch = needed.Where(p => !valid.Contains(p) && !failures.ContainsKey(p)).ToArray();
-            long total = fetch.Sum(p => (long)Packs[p]["bytes"]), done = 0;
+            var offsets = fetch.ToDictionary(p => p, p => Prefix(p, cancel));
+            long total = fetch.Sum(p => (long)Packs[p]["bytes"]), done = offsets.Values.Sum();
+            Store.CheckSpace(Space(chosen, total - done), new DriveInfo(Path.GetPathRoot(Root)).AvailableFreeSpace);
+            Directory.CreateDirectory(Under(Root, ".updates"));
+            if (library == null && !File.Exists(Under(Root, ".updates/initializing")))
+                Store.Create(Root, ".updates/initializing", Utf8.GetBytes("LumaDeck\n"));
             for (int i = 0; i < fetch.Length; i++)
             {
                 cancel.ThrowIfCancellationRequested();
                 string pack = fetch[i];
+                // All prefixes are already credited. Replace only the current pack's contribution.
+                long basis = done - offsets[pack];
                 var status = report == null ? null : new LibraryCheck.Progress(pack + ".ldpack", i, fetch.Length, done, total, ReadPhase.Transfer);
                 report?.Invoke(status);
                 try
                 {
                     Fetch(pack, Cache(pack), cancel, bytes =>
                     {
-                        status?.SetBytes(done + bytes);
-                        progress?.Invoke(done + bytes, total, "transfer");
-                    });
-                    done += (long)Packs[pack]["bytes"];
+                        done = basis + bytes;
+                        status?.SetBytes(done);
+                        progress?.Invoke(done, total, "transfer");
+                    }, status);
                 }
                 catch (Exception e) when (e is IOException or UnauthorizedAccessException or InvalidDataException or System.Net.Http.HttpRequestException)
                 {
                     cancel.ThrowIfCancellationRequested();
-                    if (status != null) done = status.Bytes;
                     failures[pack] = e.Message;
                 }
             }
@@ -254,9 +325,8 @@ namespace LumaDeck
             var retry = items.Where(i => result.Failed.ContainsKey(i.Key));
             foreach (var hash in Needed(chosen).Except(Needed(retry)))
             {
-                try { File.Delete(Cache(hash)); }
-                catch (IOException) { }
-                catch (UnauthorizedAccessException) { }
+                Discard(Cache(hash));
+                if (Online && valid.Contains(hash)) Discard(Partial(hash));
             }
             return result;
         }

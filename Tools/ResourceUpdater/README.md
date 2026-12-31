@@ -41,6 +41,14 @@ dotnet run --project Tools/ResourceUpdater -- install $lib $feed Home/101
 
 `FEED` 必须显式指定，可传本地目录、`resources.json` 文件或可信的 HTTPS 清单地址。`check` 读取并验证签名清单。`install` 校验分包和对象后写入新修订。末尾可指定清单中的条目键。示例的 `Home/101` 是占位键，运行前请换成实际键。省略选择会安装所有可用项。部分失败时查看逐项结果，修复后重试。需要恢复时使用 [LibraryTool 的修订恢复命令](../LibraryTool/README.md#复核与恢复)。
 
+### 下载恢复与排查
+
+- 同一目标库再次运行 `check` 或 `install` 时，按当前签名清单中的分包 SHA-256 查找 `.updates/<sha256>.ldpack.part`。检查只读，`bytes` 为剩余传输量估算，`space` 另计提取对象、现有目录及预留空间。安装前会重新检查缓存。离线导入只读取完整分包，使用独立临时文件。
+- 目录只做完整 GET。在线分包按实际文件长度请求 `Range: bytes=N-`，每次重试重新从配置的 HTTPS 地址出发。允许的跳转继续携带范围。服务端应返回未压缩的单段 `206`，`Content-Range` 须为 `bytes N-(S-1)/S`，其中 S 是清单声明的分包总长度。若有 `Content-Length`，必须为 S−N。错误范围、超长正文和未经允许的跳转均会失败。
+- 收到合法的完整 `200` 响应时从零覆盖。遇到 `416` 可回退一次无范围请求。续传结果摘要不匹配时丢弃错误内容，允许一次从零重取。完整文件必须通过长度和 SHA-256 校验才会更名为 `.ldpack`。提取和发布前仍执行原有校验。
+- 每轮传输在连接中断、提前结束、35 秒无响应或 HTTP 408、429、500、502、503、504 时最多自动重试 3 次，基础等待为 1、2、4 秒。较长的 `Retry-After` 优先，超过 30 秒则结束本轮，请稍后再试。取消会中止等待。磁盘写入错误、签名失败与协议错误不会进入网络退避重试。
+- 取消或重试耗尽后保留已有字节。删除缓存前应退出相关程序，按[恢复说明](../../Docs/Aozora.md#场景资源更新)操作。没有同一哈希的新版分包不会使用旧的部分文件。
+
 ### 自行签名
 
 下列 `pack` 和 `pack-scenes` 命令用于场景包。发布全库清单和校验现有资源时请阅读[资源维护说明](https://github.com/NaiHeeeee/Aozora-Resources/blob/main/MAINTAINING.md)。
@@ -55,7 +63,7 @@ dotnet run --project Tools/ResourceUpdater -- install $lib $feed Home/101
 dotnet run --project Tools/ResourceUpdater.Tests
 ```
 
-默认测试用合成数据和临时密钥，覆盖签名、分包校验、增量安装、重试、回滚及本机表解析。无需运行 `init-key`。
+默认测试用合成数据和临时密钥，覆盖签名、分包校验、增量安装、重试、回滚及本机表解析。无需运行 `init-key`。`ResumeChecks.cs` 通过内存 HTTP 处理器模拟断流、限流、可信跳转、异常范围、回退和取消，同时在临时目录中执行真实分包写入、重新打开、校验及安装。它还核对共享包去重和多分包进度。测试不会访问资源发布源。
 
 ## 许可
 

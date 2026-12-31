@@ -9,6 +9,7 @@ using System;
 using System.IO;
 using System.Net;
 using System.Net.Http;
+using System.Net.Http.Headers;
 using System.Threading;
 using static LumaDeck.NativeFiles;
 
@@ -21,8 +22,16 @@ namespace LumaDeck
         readonly string folder, proxy;
         internal bool Online => index != null;
 
-        internal ResourceTransport(string source, string proxy)
+        const int MaxRetries = 3;
+        static readonly TimeSpan IdleTimeout = TimeSpan.FromSeconds(35);
+        readonly Func<HttpMessageHandler> createHandler;
+        readonly Action<TimeSpan, CancellationToken> wait;
+
+        internal ResourceTransport(string source, string proxy, Func<HttpMessageHandler> createHandler = null,
+            Action<TimeSpan, CancellationToken> wait = null)
         {
+            this.createHandler = createHandler ?? CreateHandler;
+            this.wait = wait ?? Wait;
             if (ReleaseFeed.Https(source, out index))
             {
                 Require(ReleaseFeed.Proxy(proxy, out this.proxy), "无效的代理地址。");
@@ -41,15 +50,40 @@ namespace LumaDeck
             }
         }
 
-        internal void CopyTo(string pack, string version, Stream output, long limit, CancellationToken cancel, Action<long> progress,
-            Action<long> lengthKnown = null)
+        HttpMessageHandler CreateHandler()
         {
+            var handler = new HttpClientHandler
+            {
+                AllowAutoRedirect = false, UseCookies = false, UseDefaultCredentials = false,
+                AutomaticDecompression = DecompressionMethods.None
+            };
+            if (!string.IsNullOrEmpty(proxy)) handler.Proxy = new WebProxy(proxy, false);
+            return handler;
+        }
+
+        static void Wait(TimeSpan delay, CancellationToken cancel)
+        {
+            if (cancel.WaitHandle.WaitOne(delay)) cancel.ThrowIfCancellationRequested();
+        }
+
+        // Only network failures enter the backoff loop. Never retry disk or validation errors.
+        sealed class Interrupted : IOException
+        {
+            internal readonly TimeSpan? Delay;
+            internal Interrupted(string message, Exception cause = null, TimeSpan? delay = null)
+                : base(message, cause) => Delay = delay;
+        }
+
+        internal void CopyTo(string pack, string version, Stream output, long limit, CancellationToken cancel, Action<long> progress,
+            Action<long> lengthKnown = null, Action<int, bool> state = null)
+        {
+            cancel.ThrowIfCancellationRequested();
             string name = pack == null ? "resources.json" : HashValue(pack, "pack") + ".ldpack";
             if (!Online)
             {
                 using var input = File.OpenRead(Under(Local(folder), name));
                 lengthKnown?.Invoke(input.Length);
-                Transfer(input, output, limit, cancel, progress);
+                Transfer(input, output, 0, limit, cancel, progress);
                 return;
             }
             Uri uri = index;
@@ -59,22 +93,70 @@ namespace LumaDeck
                     ? "../../download/resources-" + version + "/" + name : name;
                 uri = new Uri(index, relative);
             }
-            using var handler = new HttpClientHandler { AllowAutoRedirect = false, UseCookies = false, UseDefaultCredentials = false };
-            if (!string.IsNullOrEmpty(proxy)) handler.Proxy = new WebProxy(proxy, false);
-            using var client = new HttpClient(handler);
+            using var client = new HttpClient(createHandler());
             client.DefaultRequestHeaders.UserAgent.ParseAdd("LumaDeck/1");
+            bool fallback = false, triedFull = false;
+            int retries = 0;
+            void BeginBody(long start)
+            {
+                fallback = false;
+                if (output.Length != start)
+                {
+                    // An ignored Range or a catalog retry must replace, never append.
+                    output.SetLength(0);
+                    progress?.Invoke(0);
+                    state?.Invoke(0, false);
+                }
+                output.Position = start;
+            }
+
+            while (true)
+            {
+                cancel.ThrowIfCancellationRequested();
+                long offset = pack == null || fallback ? 0 : output.Length;
+                if (pack != null && offset == limit) return; // caller verifies before promotion
+                Require(offset < limit, "分包缓存长度无效。");
+                state?.Invoke(0, offset > 0);
+                try
+                {
+                    if (Request(client, uri, name, pack != null, output, offset, limit, cancel, progress, lengthKnown, BeginBody))
+                        return;
+                    // A 416 permits one fresh GET. Retain the prefix until a valid 200 arrives.
+                    Require(!triedFull, "服务器拒绝续传 " + name);
+                    triedFull = fallback = true;
+                }
+                catch (Interrupted error)
+                {
+                    cancel.ThrowIfCancellationRequested();
+                    if (retries >= MaxRetries) throw;
+                    var delay = TimeSpan.FromSeconds(1 << retries);
+                    if (error.Delay > delay) delay = error.Delay.Value;
+                    if (delay > TimeSpan.FromSeconds(30)) throw;
+                    state?.Invoke(++retries, false);
+                    wait(delay, cancel);
+                }
+            }
+        }
+
+        bool Request(HttpClient client, Uri uri, string name, bool isPack, Stream output, long offset, long limit,
+            CancellationToken cancel, Action<long> progress, Action<long> lengthKnown, Action<long> beginBody)
+        {
             using var timeout = CancellationTokenSource.CreateLinkedTokenSource(cancel);
-            timeout.CancelAfter(TimeSpan.FromSeconds(35));
+            timeout.CancelAfter(IdleTimeout);
             try
             {
                 for (int hop = 0; hop <= 5; hop++)
                 {
-                    using var response = client.GetAsync(uri, HttpCompletionOption.ResponseHeadersRead, timeout.Token).GetAwaiter().GetResult();
+                    using var request = new HttpRequestMessage(HttpMethod.Get, uri);
+                    request.Headers.AcceptEncoding.ParseAdd("identity");
+                    if (offset > 0) request.Headers.Range = new RangeHeaderValue(offset, null);
+                    using var response = Network(() => client.SendAsync(request, HttpCompletionOption.ResponseHeadersRead,
+                        timeout.Token).GetAwaiter().GetResult());
                     if ((int)response.StatusCode >= 300 && (int)response.StatusCode < 400)
                     {
                         var location = response.Headers.Location;
                         Require(location != null, "更新源未提供下载地址。");
-                        var next = new Uri(uri, location);
+                        Require(Uri.TryCreate(uri, location, out var next), "更新源重定向地址无效。");
                         bool github = index.Host == "github.com" && next.IsDefaultPort &&
                             (next.Host == "release-assets.githubusercontent.com" || next.Host == "objects.githubusercontent.com");
                         Require(next.Scheme == "https" && next.UserInfo.Length == 0 && (next.Authority == index.Authority || github),
@@ -82,40 +164,91 @@ namespace LumaDeck
                         uri = next;
                         continue;
                     }
-                    Require(response.StatusCode == HttpStatusCode.OK, "下载失败 HTTP " + (int)response.StatusCode + " · " + name);
-                    var length = response.Content.Headers.ContentLength;
-                    Require(!length.HasValue || (length <= limit && (pack == null || length == limit)), "下载长度不符 " + name);
+                    int code = (int)response.StatusCode;
+                    string error = "下载失败 HTTP " + code + " · " + name;
+                    if (code == 416 && offset > 0) return false;
+                    if (code is 408 or 429 or 500 or 502 or 503 or 504)
+                    {
+                        var retry = response.Headers.RetryAfter;
+                        throw new Interrupted(error, delay: retry?.Delta ?? (retry?.Date - DateTimeOffset.UtcNow));
+                    }
+                    Require(code == 200 || (code == 206 && offset > 0), error);
+                    Require(response.Content != null, "下载响应为空 " + name);
+                    var headers = response.Content.Headers;
+                    Require(!headers.Contains("Content-Encoding") ||
+                        string.Equals(string.Join(",", headers.ContentEncoding), "identity", StringComparison.OrdinalIgnoreCase),
+                        "不支持压缩传输。");
+                    if (code == 206)
+                    {
+                        var range = headers.ContentRange;
+                        Require(range != null && string.Equals(range.Unit, "bytes", StringComparison.OrdinalIgnoreCase) &&
+                            range.From == offset && range.To == limit - 1 && range.Length == limit, "续传范围不符 " + name);
+                    }
+                    else
+                    {
+                        Require(!headers.Contains("Content-Range"), "完整响应不应包含分段范围。");
+                        offset = 0;
+                    }
+                    long? length = headers.ContentLength;
+                    Require((!headers.Contains("Content-Length") || length.HasValue) &&
+                        (!length.HasValue || (isPack ? length == limit - offset : length <= limit)), "下载长度不符 " + name);
                     lengthKnown?.Invoke(length ?? 0);
-                    using var input = response.Content.ReadAsStreamAsync().GetAwaiter().GetResult();
+                    using var input = Network(() => response.Content.ReadAsStreamAsync().GetAwaiter().GetResult());
                     using var stopped = timeout.Token.Register(input.Dispose);
-                    Transfer(input, output, limit, timeout.Token, progress, timeout);
-                    return;
+                    timeout.Token.ThrowIfCancellationRequested();
+                    beginBody(offset);
+                    try
+                    {
+                        Transfer(input, output, offset, isPack ? limit : length ?? limit, timeout.Token, progress, timeout);
+                    }
+                    catch (InvalidDataException)
+                    {
+                        output.SetLength(offset);
+                        progress?.Invoke(offset);
+                        throw;
+                    }
+                    if ((isPack || length.HasValue) && output.Length != (isPack ? limit : length.Value))
+                        throw new Interrupted("下载提前结束 " + name);
+                    return true;
                 }
                 throw new InvalidDataException("更新源跳转过多。");
             }
             catch (Exception) when (timeout.IsCancellationRequested)
             {
                 cancel.ThrowIfCancellationRequested();
-                throw new IOException("资源请求超时，请重试。");
+                throw new Interrupted("资源请求超时，请重试。");
             }
         }
 
-        static void Transfer(Stream input, Stream output, long limit, CancellationToken token, Action<long> progress,
-            CancellationTokenSource timer = null)
+        static T Network<T>(Func<T> read)
+        {
+            try { return read(); }
+            catch (Exception e) when (e is HttpRequestException or IOException or OperationCanceledException)
+            {
+                for (Exception cause = e; cause != null; cause = cause.InnerException)
+                    if (cause is System.Security.Authentication.AuthenticationException)
+                        throw new InvalidDataException("资源服务器身份验证失败。", e);
+                throw new Interrupted("资源连接中断，请重试。", e);
+            }
+        }
+
+        static void Transfer(Stream input, Stream output, long received, long limit, CancellationToken token,
+            Action<long> progress, CancellationTokenSource timer = null)
         {
             var buffer = new byte[64 * 1024];
-            long received = 0;
-            int count;
-            while ((count = input.Read(buffer, 0, buffer.Length)) > 0)
+            Func<int> read = () => input.Read(buffer, 0, buffer.Length);
+            while (true)
             {
                 token.ThrowIfCancellationRequested();
-                timer?.CancelAfter(TimeSpan.FromSeconds(35));
+                int count = timer == null ? read() : Network(read);
+                token.ThrowIfCancellationRequested();
+                if (count == 0) return;
+                timer?.CancelAfter(IdleTimeout);
                 received += count;
                 Require(received <= limit, "文件超过目录声明的大小。");
                 output.Write(buffer, 0, count);
                 progress?.Invoke(received);
             }
-            token.ThrowIfCancellationRequested();
         }
     }
 }

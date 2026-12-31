@@ -68,6 +68,10 @@ $editor = 'C:\Program Files\Unity\Hub\Editor\6000.3.31f1\Editor\Unity.exe'
 
 ## 验证
 
+### 在线资源续传
+
+从本源码构建后，可在原目标库重新检查并继续未完成的下载。详见[使用手册](Docs/Aozora.md#场景资源更新)和[更新工具的重试与校验规则](Tools/ResourceUpdater/README.md#下载恢复与排查)。此改动不影响程序安装包更新或现有离线包格式。
+
 ### 自动回归测试
 
 [Regression](.github/workflows/regression.yml) 在推送到 `main`、向 `main` 提交或更新拉取请求时运行，也可在 Actions 页面手动触发。Windows 和 Ubuntu 分别执行两套 .NET 9 控制台测试。Ubuntu 还会用 PowerShell 7 检查场景覆盖逻辑，并从干净的 Git 检出目录验证基础版源码归档及异常样本。

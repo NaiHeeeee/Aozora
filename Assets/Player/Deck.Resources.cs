@@ -215,7 +215,16 @@ namespace LumaDeck
             }
             catch (OperationCanceledException)
             {
-                resourceError = ShortcutLabel("已取消，未切换资源库。","已取消，未切換資源庫。","Cancelled. Library unchanged.","中止しました。ライブラリは変更されていません。");
+                if (job.Online && job.Installing)
+                {
+                    plan = null;
+                    ResetSelection();
+                    resourceError = ShortcutLabel("已取消，资源库未切换。再次检查更新后可从已缓存的位置继续下载。",
+                        "已取消，資源庫未切換。再次檢查更新後可從已快取的位置繼續下載。",
+                        "Cancelled. Library unchanged. Check again to resume from cached data.",
+                        "中止しました。ライブラリは変更されていません。更新を再確認すると保存済みのデータから再開できます。");
+                }
+                else resourceError = ShortcutLabel("已取消，未切换资源库。","已取消，未切換資源庫。","Cancelled. Library unchanged.","中止しました。ライブラリは変更されていません。");
             }
             catch (Exception error)
             {

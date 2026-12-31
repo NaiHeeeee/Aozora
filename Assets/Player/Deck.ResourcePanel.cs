@@ -254,7 +254,13 @@ namespace LumaDeck
             var body = ResourceBody;
             float width = body.width * .86f;
             float x = body.center.x - width / 2, y = body.center.y - 85;
-            Headline(new Rect(x, y, width, 40), ReadTitleFor(status.Phase), 23, Ocean, TextAnchor.MiddleCenter);
+            int attempt = status.Retry;
+            string heading = attempt > 0
+                ? ShortcutLabel("即将自动重试", "即將自動重試", "Retrying shortly", "まもなく再試行") + "  ·  " + attempt
+                : status.Resuming
+                    ? ShortcutLabel("正在续传资源包", "正在續傳資源包", "Resuming download", "ダウンロードを再開中")
+                    : ReadTitleFor(status.Phase);
+            Headline(new Rect(x, y, width, 40), heading, 23, Ocean, TextAnchor.MiddleCenter);
             DrawReadout(new Rect(x, y + 56, width, 114), meter, status);
         }
 
@@ -364,8 +370,9 @@ namespace LumaDeck
             Paint(new Rect(box.x+20,y-7,box.width-40,1),Rule);
             string count=ShortcutLabel("已选","已選","Selected","選択中")+" "+ready.Length+"  /  "+rows.Length;
             bool complete = outcome?.Installed.Count > 0 && rows.Length == 0;
+            string remaining = !offline && ready.Length > 0 ? ShortcutLabel("待下载 ", "待下載 ", "Left ", "残り ") : "";
             string total = complete ? ShortcutLabel("已安装","已安裝","Installed","インストール済み")+"  "+outcome.Installed.Count
-                : count+"     "+SizeText(transferBytes);
+                : count+"     "+remaining+SizeText(transferBytes);
             Headline(new Rect(x,y,w,31),total,18,Ocean);
             string hint=ShortcutLabel("所需空间","所需空間","Space needed","必要な空き容量")+"  "+SizeText(requiredSpace);
             if (resourceOwner==null) hint=Target;

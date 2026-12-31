@@ -13,6 +13,7 @@ using static LumaDeck.NativeFiles;
 using static NativeFixture;
 
 using var signer = RSA.Create(2048);
+ResumeChecks.Run(signer);
 using var src = new NativeFixture();
 using var scratch = new NativeFixture();
 string channel = Under(scratch.Root, "releases");
@@ -44,6 +45,7 @@ string original = Under(scratch.Root,"first");
 PackBuilder.Export(channel,original,Array.Empty<string>(),signer);
 Check(Report(1)["upload"].Count() == 11, "one file per owner set");
 var body = Manifest();
+ResumeChecks.Shared(channel, Under(scratch.Root, "multi-resume"), modulus);
 using (var source = new NativeFixture())
 {
     source.Scene("home", "1")["music"] = "5";

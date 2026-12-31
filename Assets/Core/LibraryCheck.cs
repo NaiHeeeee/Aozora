@@ -28,6 +28,16 @@ namespace LumaDeck
             public readonly long TotalBytes;
             public long Bytes => Interlocked.Read(ref bytes);
             long bytes;
+            public int Retry => retry;
+            public bool Resuming => resuming;
+            volatile int retry;
+            volatile bool resuming;
+
+            internal void NetworkState(int attempt, bool resume)
+            {
+                resuming = resume;
+                retry = attempt;
+            }
 
             internal Progress(string current, int done, int total, long start = 0, long length = 0, ReadPhase phase = ReadPhase.Scenes)
             {

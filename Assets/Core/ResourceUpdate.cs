@@ -146,6 +146,7 @@ namespace LumaDeck
         readonly Library library;
         readonly HashSet<string> local = new(StringComparer.Ordinal);
         readonly HashSet<string> cached = new(StringComparer.Ordinal);
+        readonly Dictionary<string, long> prefixes = new(StringComparer.Ordinal);
         readonly Dictionary<string, string> documents = new(StringComparer.Ordinal);
         internal readonly JObject Packs, Parts;
         internal readonly List<ResourceItem> CatalogItems = new();
@@ -169,12 +170,21 @@ namespace LumaDeck
 
         internal static ResourceUpdate Read(string root, string source, string proxy, string modulus, CancellationToken cancel,
             string sceneKey = null, bool test = false, Action<LibraryCheck.Progress> report = null)
+            => Read(root, new ResourceTransport(source, proxy), modulus, cancel, sceneKey, test, report);
+
+        internal static ResourceUpdate Read(string root, ResourceTransport transport, string modulus, CancellationToken cancel,
+            string sceneKey = null, bool test = false, Action<LibraryCheck.Progress> report = null)
         {
-            var transport = new ResourceTransport(source, proxy);
             using var data = new MemoryStream();
             LibraryCheck.Progress feed = null;
             transport.CopyTo(null, null, data, MaxIndex, cancel, n => feed?.SetBytes(n),
-                length => report?.Invoke(feed = new LibraryCheck.Progress("resources.json", 0, 0, 0, length, ReadPhase.Feed)));
+                length => report?.Invoke(feed = new LibraryCheck.Progress("resources.json", 0, 0, 0, length, ReadPhase.Feed)),
+                (attempt, resume) =>
+                {
+                    if (attempt > 0 && feed == null)
+                        report?.Invoke(feed = new LibraryCheck.Progress("resources.json", 0, 0, phase: ReadPhase.Feed));
+                    feed?.NetworkState(attempt, resume);
+                });
             report?.Invoke(new LibraryCheck.Progress("resources.json", 0, 0, data.Length, phase: ReadPhase.Signature));
             return new ResourceUpdate(root, transport, Verify(data.ToArray(), modulus), cancel, sceneKey, test, report);
         }
@@ -354,7 +364,14 @@ namespace LumaDeck
                 }
             }
             if (library != null && items.Count != 0) ReuseHistory(cancel);
-            cached.UnionWith(VerifiedCache(Needed(items), cancel, report));
+            var needed = Needed(items).ToArray();
+            cached.UnionWith(VerifiedCache(needed, cancel, report));
+            if (Online)
+                foreach (string hash in needed)
+                {
+                    cancel.ThrowIfCancellationRequested();
+                    if (!cached.Contains(hash)) prefixes[hash] = Prefix(hash, cancel, verifyComplete: true);
+                }
             if (!FullLibrary) CheckConflicts(cancel);
             if (library != null && items.Count != 0)
             {
@@ -408,6 +425,7 @@ namespace LumaDeck
                 .Select(hash => (string)Parts[hash]["pack"]).Distinct(StringComparer.Ordinal);
 
         public long Bytes(IEnumerable<ResourceItem> selection) =>
-            Needed(ExpandSelection(selection)).Where(p => !cached.Contains(p)).Sum(p => (long)Packs[p]["bytes"]);
+            Needed(ExpandSelection(selection)).Where(p => !cached.Contains(p)).Sum(p =>
+                (long)Packs[p]["bytes"] - (prefixes.TryGetValue(p, out var length) ? length : 0));
     }
 }
